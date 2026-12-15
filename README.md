@@ -46,7 +46,7 @@ check(checkNotNull(dispatcher.dispatch(task.uid)).work(task))
 
 ## Citation
 
-It requests that every project using the library cite the project’s associated paper:
+Please cite the following paper in every project that uses this library:
 
 ```bibtex
 @inproceedings{xu2026cobra,
