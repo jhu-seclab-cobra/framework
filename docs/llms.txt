@@ -7,6 +7,7 @@
 - Subclass `AbcWorkshop<W>` to group related workers. Annotate worker properties with a `@WorkLicense`-annotated annotation.
 - Call `workshop.registerTo(dispatcher)` to register every licensed worker; call `licensedWorkers()` to read the `Map<ITask.ID, W>` instead.
 - Use `AbcDispatcher<T, R>` as the dispatcher; implement `IDispatcher<W>` only for a non-map registry.
+- Use `TaskWorklist<T>` to queue child Tasks with `push` and a later step with `resume`. Call `drain` from outside the callbacks.
 - Implement `IWorker<T, R>` with `fun work(task: T): R`. Manage concurrency in the caller.
 - Pass `RegisterMode.REPLACE` to `register` to overwrite; omit `mode` to chain (`ATTACH`).
 - Declare at most one `RegisterMode`-typed property on a license annotation.
@@ -16,7 +17,7 @@
 
 ## Core API
 
-- [Core](llms/core.md): `ITask`, `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`.
+- [Core](llms/core.md): `ITask`, `TaskWorklist`, `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`.
 
 ## Optional
 

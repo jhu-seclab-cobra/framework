@@ -6,7 +6,7 @@
 Static analysis and interpretation systems dispatch heterogeneous node types to specialized handlers. Without a structured dispatch mechanism, handlers become coupled to the traversal engine. A common abstraction decouples Task identification from Task execution.
 
 **System Role**
-The framework library provides Task dispatch, Worker registration, and annotation-based discovery for all COBRA analysis modules.
+The framework library provides Task scheduling, Task dispatch, Worker registration, and annotation-based discovery for all COBRA analysis modules.
 
 **Data Flow**
 - **Inputs:** Tasks (typed units of work with identifiers) from analysis modules.
@@ -14,8 +14,8 @@ The framework library provides Task dispatch, Worker registration, and annotatio
 - **Connections:** [Analysis module] → [Dispatcher] → [Worker] → [Result]
 
 **Scope Boundaries**
-- **Owned:** Task identification, Worker licensing, Worker dispatch, registration modes, Workshop discovery.
-- **Not Owned:** Concrete Task/result definitions, AST structures, analysis algorithms, graph construction, traversal strategy (worklist, recursive, etc.), concurrency.
+- **Owned:** Task identification, scheduling through a Task worklist, Worker licensing, Worker dispatch, registration modes, Workshop discovery.
+- **Not Owned:** Concrete Task/result definitions, AST structures, analysis algorithms, graph construction, selection of child Tasks, concurrency.
 
 ## 2. Concepts
 
@@ -43,6 +43,11 @@ The framework library provides Task dispatch, Worker registration, and annotatio
   - **Role:** Lets Task instances with the same dispatch requirements select the same registration.
   - **Scope:** Contains a license string and property set; excludes payload and instance identity.
   - **Relationships:** Connects Task keys, license annotations and Dispatcher registration.
+
+- **Name:** [Task worklist](glossary/glossary-dispatch.md#task-worklist)
+  - **Role:** Lets a parent defer a step until its children finish without using a recursive call for each child.
+  - **Scope:** Orders Tasks and steps chosen by the caller.
+  - **Relationships:** The caller supplies the function that runs a Task and may use a Dispatcher to select a Worker.
 
 - **Name:** [Worker](glossary/glossary-dispatch.md#worker)
   - **Role:** Runs the Task processing supplied by an analysis module.
@@ -73,7 +78,7 @@ The framework library provides Task dispatch, Worker registration, and annotatio
 
 **Data Contracts**
 - **With analysis modules:** Modules define Tasks carrying a Task ID, Workers producing results, and license annotations. Modules register Workers through a Workshop or directly into a Dispatcher, look up Workers by Task ID, and receive results. Type signatures: [design.md](design.md).
-- **With traversal engines:** Framework provides dispatch. Traversal strategy (worklist, recursive, etc.) is owned by the analysis module, not the framework. Workers are synchronous; concurrency is managed by the caller.
+- **With traversal engines:** The analysis module chooses which Tasks to queue and when to resume each one. The optional Task worklist runs them synchronously in [depth-first order](spec.md). The caller manages concurrency.
 
 **Internal Processing Flow**
 A Workshop supplies registrations to a Dispatcher, the analysis module selects a Worker for a Task key, and the Worker returns the result. The [discovery and registration design](design.md) owns annotation extraction and registration order.

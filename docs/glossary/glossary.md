@@ -10,7 +10,7 @@ Source locations are relative to `framework/src/main/kotlin/edu/jhu/cobra/framew
 
 | File | Concern |
 |------|---------|
-| [glossary-dispatch.md](glossary-dispatch.md) | Task, Worker, Workshop, Dispatcher and Registration Mode |
+| [glossary-dispatch.md](glossary-dispatch.md) | Task, Task worklist, Worker, Workshop, Dispatcher and Registration Mode |
 
 ## Retired Names
 

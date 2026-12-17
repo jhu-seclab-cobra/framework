@@ -12,6 +12,11 @@ Task dispatch: the units of work, the functions that perform them, the classes t
 - **Source:** `ITask.kt` `ITask` `ID`
 - **Reference:** none
 
+### Task worklist
+- **Definition:** A stack of pending Tasks and steps that runs each child and its descendants before the next step queued by its parent.
+- **Example:** A Task queues two children and then a step → the Task worklist completes both children in order before running the step.
+- **Source:** `TaskWorklist.kt` `TaskWorklist`
+
 ### Worker
 - **Definition:** A function that performs one Task synchronously and returns its result.
 - **Example:** A Task with key greet → a Worker that returns true when it processes that Task.

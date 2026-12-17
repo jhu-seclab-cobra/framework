@@ -3,5 +3,5 @@
 | File | Content |
 |---|---|
 | [glossary.md](glossary.md) | Glossary conventions and entry routing |
-| [glossary-dispatch.md](glossary-dispatch.md) | Task, Worker, Workshop, Dispatcher and Registration Mode |
+| [glossary-dispatch.md](glossary-dispatch.md) | Task, Task worklist, Worker, Workshop, Dispatcher and Registration Mode |
 | [glossary-retired.md](glossary-retired.md) | Retired names and successors |

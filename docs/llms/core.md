@@ -22,6 +22,14 @@ check(checkNotNull(dispatcher.dispatch(task.uid)).work(task))
 
 - **`ITask.ID(license: String, props: Set<String>)`** — Dispatch key. Structural equality, case-sensitive.
 
+- **`TaskWorklist<T : ITask>(runTask: TaskWorklist<T>.(T) -> Unit)`** — Runs each pushed Task with the worklist as receiver. Use one instance per concurrent traversal.
+
+- **`TaskWorklist<T>.push(task: T): Unit`** — Queues a Task for `runTask`.
+
+- **`TaskWorklist<T>.resume(task: T, step: () -> Unit): Unit`** — Queues a step of the Task after children queued before it in the same callback.
+
+- **`TaskWorklist<T>.drain(): Unit`** — Runs pending work synchronously until empty. A nested call on the same instance throws `IllegalStateException`. A callback failure discards pending work and propagates to the caller.
+
 - **`IWorker<T : ITask, R>`** — Processes a Task, returns a result. `fun interface`.
 
 - **`IWorker<T, R>.work(task: T): R`** — Synchronous. Result type `R` determined by caller.

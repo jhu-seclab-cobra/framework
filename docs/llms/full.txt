@@ -7,6 +7,7 @@
 - Subclass `AbcWorkshop<W>` to group related workers. Annotate worker properties with a `@WorkLicense`-annotated annotation.
 - Call `workshop.registerTo(dispatcher)` to register every licensed worker; call `licensedWorkers()` to read the `Map<ITask.ID, W>` instead.
 - Use `AbcDispatcher<T, R>` as the dispatcher; implement `IDispatcher<W>` only for a non-map registry.
+- Use `TaskWorklist<T>` to queue child Tasks with `push` and a later step with `resume`. Call `drain` from outside the callbacks.
 - Implement `IWorker<T, R>` with `fun work(task: T): R`. Manage concurrency in the caller.
 - Pass `RegisterMode.REPLACE` to `register` to overwrite; omit `mode` to chain (`ATTACH`).
 - Declare at most one `RegisterMode`-typed property on a license annotation.
@@ -16,7 +17,7 @@
 
 ## Core API
 
-- [Core](llms/core.md): `ITask`, `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`.
+- [Core](llms/core.md): `ITask`, `TaskWorklist`, `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`.
 
 ## Optional
 
@@ -45,6 +46,14 @@ check(checkNotNull(dispatcher.dispatch(task.uid)).work(task))
 - **`ITask`** — Unit of work with `uid: ITask.ID`.
 
 - **`ITask.ID(license: String, props: Set<String>)`** — Dispatch key. Structural equality, case-sensitive.
+
+- **`TaskWorklist<T : ITask>(runTask: TaskWorklist<T>.(T) -> Unit)`** — Runs each pushed Task with the worklist as receiver. Use one instance per concurrent traversal.
+
+- **`TaskWorklist<T>.push(task: T): Unit`** — Queues a Task for `runTask`.
+
+- **`TaskWorklist<T>.resume(task: T, step: () -> Unit): Unit`** — Queues a step of the Task after children queued before it in the same callback.
+
+- **`TaskWorklist<T>.drain(): Unit`** — Runs pending work synchronously until empty. A nested call on the same instance throws `IllegalStateException`. A callback failure discards pending work and propagates to the caller.
 
 - **`IWorker<T : ITask, R>`** — Processes a Task, returns a result. `fun interface`.
 

@@ -2,8 +2,8 @@
 
 ## Design Overview
 
-- **Classes**: `ITask`, `ITask.ID`, `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`
-- **Relationships**: `IWorker` consumes `ITask` and returns result; `IDispatcher` maps `ITask.ID` to `IWorker`; `AbcDispatcher` implements `IDispatcher`; `AbcWorkshop` discovers `IWorker` instances via `WorkLicense` and registers them into `IDispatcher`; `WorkLicense` generates `ITask.ID`
+- **Classes**: `ITask`, `ITask.ID`, [`TaskWorklist`](design-worklist.md), `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`
+- **Relationships**: `TaskWorklist` schedules `ITask` instances and steps. `IWorker` consumes `ITask` and returns result; `IDispatcher` maps `ITask.ID` to `IWorker`; `AbcDispatcher` implements `IDispatcher`; `AbcWorkshop` discovers `IWorker` instances via `WorkLicense` and registers them into `IDispatcher`; `WorkLicense` generates `ITask.ID`
 - **Abstract**: `IWorker` (implemented by concrete Workers), `IDispatcher` (implemented by `AbcDispatcher`), `AbcWorkshop` (subclassed per Worker group)
 - **Exceptions**: None defined. Null return from `IDispatcher.dispatch` signals missing registration. `IllegalStateException` for reflection contract violations.
 - **Dependency roles**: Data holders: `ITask.ID`, `ITask`. Router: `IDispatcher` / `AbcDispatcher`. Discovery: `AbcWorkshop`. Metadata: `WorkLicense`, `RegisterMode`.
