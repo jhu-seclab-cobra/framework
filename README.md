@@ -65,7 +65,7 @@ Please cite the following paper in every project that uses this library:
 
 ## For Agents
 
-Agent-consumable documentation index at `docs/llms.txt` ([llmstxt.org](https://llmstxt.org) format).
+Agent-consumable documentation index at [`docs/llms.txt`](docs/llms.txt) ([llmstxt.org](https://llmstxt.org) format).
 
 ## License
 

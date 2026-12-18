@@ -24,7 +24,7 @@
 **Responsibility:** Composite dispatch key pairing a license name with a property set.
 
 **State:**
-- `license: String` -- Primary classification string (fully qualified annotation class name).
+- `license: String` -- License name supplied by the caller. Both [`WorkLicense.getTaskID` overloads](#function-specifications) use `Class.name` for the license class.
 - `props: Set<String>` -- Secondary properties refining the classification.
 
 **Methods:** Data class defaults (`equals`, `hashCode`, `toString`, `copy`). Structural equality. Case-sensitive.
@@ -62,9 +62,7 @@
 
 **Responsibility:** Enum selecting registration behavior for an already-registered Task ID.
 
-**Values:**
-- `REPLACE` -- New Worker overwrites the existing registration.
-- `ATTACH` -- New Worker chains after the existing registration (default).
+**Values:** [Registration Mode](glossary/glossary-dispatch.md#registration-mode) defines `REPLACE` and `ATTACH`.
 
 ### `AbcDispatcher<T : ITask, R>`
 

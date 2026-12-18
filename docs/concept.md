@@ -21,28 +21,17 @@ The framework library provides Task scheduling, Task dispatch, Worker registrati
 
 **Conceptual Diagram**
 ```
-  Workshop ---- discovers licensed workers ----> (Task ID, Worker, Registration Mode)
-      |                                                       |
-      | registers                                             v
-      v                                                  Dispatcher
-  Dispatcher <---- looks up worker by Task ID ---- Analysis module
-      |
-      | hands the matching Worker
-      v
-  Worker ---- executes Task ----> Result
+  Workshop ---- registers a Worker by dispatch key and Registration Mode ----> Dispatcher
+  Analysis module ---- looks up a Worker by dispatch key ----> Dispatcher
+  Analysis module ---- supplies a Task ----> Worker ---- returns a result ----> Analysis module
 ```
 
 **Core Concepts**
 
 - **Name:** [Task](glossary/glossary-dispatch.md#task)
-  - **Role:** Carries the input a Worker processes and the key a Dispatcher uses to select it.
-  - **Scope:** Includes the dispatch key and payload; excludes execution.
-  - **Relationships:** A Worker consumes a Task; the key shape is in design.md.
-
-- **Name:** [`ITask.ID`](design.md#itaskid)
-  - **Role:** Lets Task instances with the same dispatch requirements select the same registration.
-  - **Scope:** Contains a license string and property set; excludes payload and instance identity.
-  - **Relationships:** Connects Task keys, license annotations and Dispatcher registration.
+  - **Role:** Gives the analysis module a unit of work to dispatch.
+  - **Scope:** The Dispatcher uses the dispatch key to select a Worker. The Worker processes the payload.
+  - **Relationships:** Tasks with different payloads can share a dispatch key and select the same registration.
 
 - **Name:** [Task worklist](glossary/glossary-dispatch.md#task-worklist)
   - **Role:** Lets a parent defer a step until its children finish without using a recursive call for each child.
@@ -67,28 +56,23 @@ The framework library provides Task scheduling, Task dispatch, Worker registrati
 - **Name:** [Workshop](glossary/glossary-dispatch.md#workshop)
   - **Role:** Groups Workers that share analysis resources.
   - **Scope:** Worker grouping, discovery and registration; excludes dispatch and traversal.
-  - **Relationships:** Supplies Workers to a Dispatcher through license annotations.
-
-- **Name:** [`WorkLicense`](design.md#worklicense)
-  - **Role:** Marks the custom annotations used to declare Worker registrations.
-  - **Scope:** Annotation metadata, key extraction and optional Registration Mode; excludes runtime permissions.
-  - **Relationships:** A Workshop reads the marked annotations; key-extraction details belong to design.md.
+  - **Relationships:** For each license annotation on a Worker property, the Workshop registers the Worker with a Dispatcher under the corresponding dispatch key.
 
 ## 3. Contracts & Flow
 
 **Data Contracts**
-- **With analysis modules:** Modules define Tasks carrying a Task ID, Workers producing results, and license annotations. Modules register Workers through a Workshop or directly into a Dispatcher, look up Workers by Task ID, and receive results. Type signatures: [design.md](design.md).
+- **With analysis modules:** Modules define Tasks, Workers and license annotations. They register Workers through a Workshop or directly with a Dispatcher, then look up a Worker by the [dispatch key](design.md#itaskid) of a Task.
 - **With traversal engines:** The analysis module chooses which Tasks to queue and when to resume each one. The optional Task worklist runs them synchronously in [depth-first order](spec.md). The caller manages concurrency.
 
 **Internal Processing Flow**
-A Workshop supplies registrations to a Dispatcher, the analysis module selects a Worker for a Task key, and the Worker returns the result. The [discovery and registration design](design.md) owns annotation extraction and registration order.
+A Workshop supplies registrations to a Dispatcher, the analysis module selects a Worker for a dispatch key, and the Worker returns the result. The [Workshop contract](design.md#abcworkshopw--iworker-) specifies how discovery determines registration order.
 
 ## 4. Scenarios
 
 - **Typical:** A worklist-driven analyzer creates a Workshop with transfer functions for each AST node type. Each is annotated with a node-specific license. The Workshop discovers all licensed Workers and registers them in a Dispatcher. The worklist driver dispatches by node type during traversal.
 
-- **Boundary:** A Workshop subclass contains Workers but none carry a WorkLicense annotation. Discovery yields no Workers. No Workers register. Dispatch reports no Worker for every Task ID.
+- **Boundary:** None of the Worker properties in a Workshop have license annotations. The Workshop registers no Workers and leaves the Dispatcher’s registrations unchanged.
 
-- **Interaction:** Two Workshop subclasses (e.g., expression handlers and statement handlers) register Workers into the same Dispatcher under non-overlapping Task IDs. The driver dispatches to the correct Worker regardless of which Workshop provided it. Overlapping Task IDs follow the Registration Mode: replace overwrites the earlier Worker; attach runs both in the order register calls are received, with no source-declaration-order promise for discovery.
+- **Interaction:** Two Workshops register Workers with the same Dispatcher. The driver can select Workers from either Workshop by dispatch key. If both Workshops use the same key, the [Registration Mode](glossary/glossary-dispatch.md#registration-mode) of the later registration determines which Workers run.
 
 See [design.md](design.md) for type specifications and method signatures.

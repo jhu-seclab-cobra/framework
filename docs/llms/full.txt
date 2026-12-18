@@ -59,7 +59,7 @@ check(checkNotNull(dispatcher.dispatch(task.uid)).work(task))
 
 - **`IWorker<T, R>.work(task: T): R`** — Synchronous. Result type `R` determined by caller.
 
-- **`RegisterMode`** — `REPLACE` overwrites an existing registration; `ATTACH` chains after it.
+- **`RegisterMode`** — Selects the [Registration Mode](../glossary/glossary-dispatch.md#registration-mode) for a repeated key.
 
 - **`IDispatcher<W : IWorker<*, *>>`** — Routes Tasks to Workers.
 
@@ -94,7 +94,7 @@ check(checkNotNull(dispatcher.dispatch(task.uid)).work(task))
 - `@WorkLicense` targets `ANNOTATION_CLASS`. Applying it to a property is a compile error.
 - `licensedWorkers()` and `registerTo()` use `kotlin-reflect`. The `kotlin-reflect` artifact must be on the classpath.
 - `licensedWorkers()` reads `declaredMemberProperties`; inherited properties are not discovered.
-- `ITask.ID` is a reusable dispatch key, not a Task-instance identifier; `license` stores `Class.name`, so equal simple class names in different packages remain distinct.
+- Tasks can share an `ITask.ID`. Direct construction accepts any `license` string. The [`Class.name` used by `WorkLicense.getTaskID`](../design.md#itaskid) distinguishes license classes with the same simple name in different packages.
 - Default `register` mode is `ATTACH`: registering the same `ITask.ID` twice runs both Workers. Pass `RegisterMode.REPLACE` to overwrite.
 - `licensedWorkers()` keeps the last reflected property for a duplicate key; `registerTo()` applies Registration Mode in reflection iteration order, with no source declaration order guarantee.
 - `AbcDispatcher` is not thread-safe; synchronize shared use in the caller.
