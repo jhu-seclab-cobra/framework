@@ -3,7 +3,7 @@
 ## Design Overview
 
 - **Classes**: `NestedRollback`
-- **Relationships**: A caller opens rounds on a `NestedRollback`, records undo actions while a round is open and closes each round.- **Abstract**: None.
+- **Relationships**: A caller opens rounds on a `NestedRollback`, records undo actions while a round is open and closes each round. [`ReuseTable`](design-reuse.md) and [`SelectedTargets`](design-selection.md) take a `NestedRollback` to make their additions reversible.- **Abstract**: None.
 - **Exceptions**: `NoSuchElementException` from `close` when no round is open.
 - **Dependency roles**: Data holder and orchestrator of its own state: `NestedRollback`.
 
