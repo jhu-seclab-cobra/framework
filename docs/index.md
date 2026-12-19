@@ -9,7 +9,13 @@
 | [design-timed-scope.md](design-timed-scope.md) | Body run between a start step and a completion step |
 | [design-history.md](design-history.md) | Bounded history with depth-bounded entry |
 | [design-label-record.md](design-label-record.md) | Label record and call label lineage |
+| [design-snapshot.md](design-snapshot.md) | Ordinal index and persistent snapshot API and caller example |
+| [design-tables.md](design-tables.md) | Dependency tables: entry, tables, observer, caller example |
+| [design-sarif.md](design-sarif.md) | SARIF log builder: result, step and location types and the tree layout |
+| [design-keyed-difference.md](design-keyed-difference.md) | itemsMissingFrom: the items of one list whose key another list lacks |
 | [spec.md](spec.md) | Execution order and cleanup of pending Tasks and steps |
+| [spec-snapshot.md](spec-snapshot.md) | Lookup, change and changed-key traversal steps, invariants and cost |
+| [spec-tables.md](spec-tables.md) | Table evaluation order, invariants, termination |
 | [spec-failure-recorder.md](spec-failure-recorder.md) | Failure recording steps |
 | [spec-timed-scope.md](spec-timed-scope.md) | Start, body and completion order |
 | [spec-history.md](spec-history.md) | Entry, bound and exit steps of the history |
