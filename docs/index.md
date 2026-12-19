@@ -21,6 +21,8 @@
 | [design-immutable-stack.md](design-immutable-stack.md) | Immutable stack API and caller example |
 | [design-scoped-result.md](design-scoped-result.md) | Scoped result: one result visible to a lookup during one synchronous step |
 | [design-record-graph.md](design-record-graph.md) | Record graph traversal, union and retained IDs |
+| [design-keyed-worklist.md](design-keyed-worklist.md) | Keyed worklist API and caller example |
+| [design-live-counts.md](design-live-counts.md) | Live counts API and caller example |
 | [spec.md](spec.md) | Execution order and cleanup of pending Tasks and steps |
 | [spec-snapshot.md](spec-snapshot.md) | Lookup, change and changed-key traversal steps, invariants and cost |
 | [spec-tables.md](spec-tables.md) | Table evaluation order, invariants, termination |
@@ -35,6 +37,8 @@
 | [spec-label-record.md](spec-label-record.md) | Label record and lineage steps |
 | [spec-scoped-result.md](spec-scoped-result.md) | Scoped result execution |
 | [spec-record-graph.md](spec-record-graph.md) | Visiting, union and collection steps |
+| [spec-keyed-worklist.md](spec-keyed-worklist.md) | Keyed worklist enqueue and take steps |
+| [spec-live-counts.md](spec-live-counts.md) | Live count update steps |
 | [impl.md](impl.md) | Reflection API findings and build dependencies |
 | [glossary/index.md](glossary/index.md) | Established terms and entry files |
 | [llms.txt](llms.txt) | Agent-facing documentation entry point |
