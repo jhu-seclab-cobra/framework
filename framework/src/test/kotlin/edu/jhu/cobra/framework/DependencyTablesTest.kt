@@ -105,7 +105,7 @@ internal class DependencyTablesTest {
         entries["a"] = a
         entries["b"] = b
         val root = IntEntry(tables).apply { reads += a }
-        tables.solve(root)
+        tables.solveRoot(root)
         assertEquals(listOf(setOf(1, 2), setOf(1, 2), setOf(1, 2)), listOf(a, b, root).map { it.value })
         assertFalse(listOf(a, b, root).any { it.isStale })
         assertEquals(listOf(2, 2, 1), listOf(a, b, root).map { it.evaluations })
@@ -124,7 +124,7 @@ internal class DependencyTablesTest {
         entries["b"] = b
         entries["independent"] = independent
         val root = IntEntry(tables).apply { reads += listOf(a, independent) }
-        tables.solve(root)
+        tables.solveRoot(root)
         assertEquals(listOf(1, 1), listOf(independent, root).map { it.evaluations })
     }
 
@@ -140,7 +140,7 @@ internal class DependencyTablesTest {
         entries["a"] = a
         entries["b"] = b
         entries["c"] = c
-        tables.solve(IntEntry(tables).apply { reads += listOf(a, c) })
+        tables.solveRoot(IntEntry(tables).apply { reads += listOf(a, c) })
         assertEquals(setOf(setOf("a", "b"), setOf("c")), tables.components().toSet())
         assertEquals(3, tables.entryCount)
         assertSame(b, tables.entryOf("b"))
@@ -161,7 +161,7 @@ internal class DependencyTablesTest {
         val leaf = IntEntry(tables, setOf(1))
         val middle = IntEntry(tables, setOf(2)).apply { reads += leaf }
         val root = IntEntry(tables, setOf(3)).apply { reads += middle }
-        tables.solve(root)
+        tables.solveRoot(root)
         val caller = Thread.currentThread()
         assertEquals(setOf(1, 2, 3), root.value)
         assertSame(caller, root.thread)
@@ -175,7 +175,7 @@ internal class DependencyTablesTest {
         val failure = IllegalStateException("evaluation failed")
         val leaf = IntEntry(tables).apply { beforeReads = { throw failure } }
         val root = IntEntry(tables).apply { reads += leaf }
-        val thrown = assertFailsWith<IllegalStateException> { tables.solve(root) }
+        val thrown = assertFailsWith<IllegalStateException> { tables.solveRoot(root) }
         assertSame(failure, thrown)
     }
 
@@ -186,7 +186,7 @@ internal class DependencyTablesTest {
         val root = IntEntry(tables).apply { reads += leaf }
         Thread.currentThread().interrupt()
         try {
-            tables.solve(root)
+            tables.solveRoot(root)
             assertTrue(leaf.interruptedAtStart)
         } finally {
             Thread.interrupted()
@@ -198,7 +198,7 @@ internal class DependencyTablesTest {
         val tables = DependencyTables<String>(1)
         val leaf = IntEntry(tables).apply { beforeReads = { Thread.currentThread().interrupt() } }
         val root = IntEntry(tables).apply { reads += leaf }
-        tables.solve(root)
+        tables.solveRoot(root)
         assertTrue(Thread.interrupted())
     }
 
@@ -226,7 +226,7 @@ internal class DependencyTablesTest {
         val tables = DependencyTables<String>(1, observer)
         val leaf = IntEntry(tables, setOf(1))
         tables.table<String, IntEntry>()["leaf"] = leaf
-        tables.solve(IntEntry(tables).apply { reads += leaf })
+        tables.solveRoot(IntEntry(tables).apply { reads += leaf })
         assertEquals(listOf("solve", "refresh", "read", "refresh", "solved 2"), events)
     }
 

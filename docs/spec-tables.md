@@ -10,7 +10,7 @@ Entries of [dependency tables](design-tables.md) grow from the entries they read
 2. `read(entry)` evaluates `entry` by step 4 when it never was. The running entry, when there is one, then records `entry` with the clock value of the read; a later read of the same entry in the same evaluation keeps the first value.
 3. An entry is stale when an entry it read grew after the value recorded for that read.
 4. To evaluate an entry: when the running evaluations of the current call stack, those of every table on it, number at least the nesting limit, run this step on a new daemon thread and wait for it; otherwise report the refresh, clear what the entry read, run `update` with the entry as the running entry, and, when it returned true, count a growth, stamp the entry with the clock value and call `passOn`.
-5. `solve(root)` reports the solve, evaluates `root`, and lists the registered entries in table order, then `root`. While an entry in the list is stale: group the entries into strongly connected components of their dependences with `tarjanScc`, in the order that gives the components an entry reads before the entry; for each component, evaluate its stale entries and repeat until none is stale; list the entries again. Then report the end of the solve.
+5. `solveRoot(root)` reports the solve, evaluates `root`, and lists the registered entries in table order, then `root`. While an entry in the list is stale: group the entries into strongly connected components of their dependences with `tarjanScc`, in the order that gives the components an entry reads before the entry; for each component, evaluate its stale entries and repeat until none is stale; list the entries again. Then report the end of the solve.
 
 ## Invariants
 

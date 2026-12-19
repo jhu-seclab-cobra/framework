@@ -35,7 +35,7 @@ The public classes `DependencyEntry` and `DependencyTables<K>` and the interface
 | `read(entry: E)` | Evaluates `entry` when it never was; the running entry records that it read `entry`. | `entry` |
 | `start(entry)` | Evaluates `entry` when it never was and records no dependence. | `Unit` |
 | `refresh(entry)` | Evaluates `entry` now; at the nesting limit it runs on a new call stack. | `Unit` |
-| `solve(root)` | Evaluates `root`, then every stale entry until none is stale. | `Unit` |
+| `solveRoot(root)` | Evaluates `root`, then every stale entry until none is stale. | `Unit` |
 | `growths: Long` | How many times an entry grew. | `Long` |
 | `entryCount: Int` | Entries registered in all tables. | `Int` |
 | `components()` | Keys of the registered entries by strongly connected component of their dependences. | `List<Set<K>>` |
@@ -43,7 +43,7 @@ The public classes `DependencyEntry` and `DependencyTables<K>` and the interface
 
 ### `TableObserver`
 
-Each method does nothing until overridden. `onRead()` runs at each `read`. `onRefresh()` runs when an evaluation starts; a refresh that moves to a new call stack reports once, on the new stack. `onSolve()` runs when `solve` starts. `onSolved(entries: Int)` runs when `solve` ends with no stale entry; `entries` is the registered entries plus the root.
+Each method does nothing until overridden. `onRead()` runs at each `read`. `onRefresh()` runs when an evaluation starts; a refresh that moves to a new call stack reports once, on the new stack. `onSolve()` runs when `solveRoot` starts. `onSolved(entries: Int)` runs when `solveRoot` ends with no stale entry; `entries` is the registered entries plus the root.
 
 ## Exception / Error Types
 
@@ -72,6 +72,6 @@ val a = Reach(tables, 1).also { entries["a"] = it }
 val b = Reach(tables, 2).also { entries["b"] = it }
 a.next += b
 b.next += a
-tables.solve(Reach(tables, 0).apply { next += a })
+tables.solveRoot(Reach(tables, 0).apply { next += a })
 check(a.values == setOf(1, 2) && b.values == setOf(1, 2))
 ```

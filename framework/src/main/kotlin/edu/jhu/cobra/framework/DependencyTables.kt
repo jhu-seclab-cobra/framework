@@ -13,16 +13,16 @@ public interface TableObserver {
     /** An evaluation of an entry starts. A refresh that moves to a new call stack reports once, on the new stack. */
     public fun onRefresh(): Unit = Unit
 
-    /** [DependencyTables.solve] starts. */
+    /** [DependencyTables.solveRoot] starts. */
     public fun onSolve(): Unit = Unit
 
-    /** [DependencyTables.solve] ends with no entry stale; [entries] is the registered entries plus the root. */
+    /** [DependencyTables.solveRoot] ends with no entry stale; [entries] is the registered entries plus the root. */
     public fun onSolved(entries: Int): Unit = Unit
 }
 
 /**
  * Tables of [DependencyEntry] over the opaque key type [K]. An entry is evaluated when it is first read, and the
- * entry that reads it records the dependence. [solve] evaluates a root entry, then evaluates the stale entries again
+ * entry that reads it records the dependence. [solveRoot] evaluates a root entry, then evaluates the stale entries again
  * one strongly connected component of the dependences at a time (Tarjan 1972), the components an entry reads before
  * the entry, until no entry is stale: a loop closes within its component, and an entry that read no grown entry is
  * not evaluated again.
@@ -110,7 +110,7 @@ public open class DependencyTables<K : Any>(
      * Evaluates [root], an entry outside the tables, and then every stale entry of the tables and [root] until none
      * is stale. The dependences of [root] and the registered entries share the same fixed point.
      */
-    public fun solve(root: DependencyEntry) {
+    public fun solveRoot(root: DependencyEntry) {
         observer?.onSolve()
         refresh(root)
         var entries: List<DependencyEntry> = tables.flatMap { it.values } + root
