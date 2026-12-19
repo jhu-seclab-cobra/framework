@@ -13,9 +13,20 @@
 | [design-tables.md](design-tables.md) | Dependency tables: entry, tables, observer, caller example |
 | [design-sarif.md](design-sarif.md) | SARIF log builder: result, step and location types and the tree layout |
 | [design-keyed-difference.md](design-keyed-difference.md) | itemsMissingFrom: the items of one list whose key another list lacks |
+| [design-rollback.md](design-rollback.md) | Nested rollback API and caller example |
+| [design-reuse.md](design-reuse.md) | Reuse table API and caller example |
+| [design-selection.md](design-selection.md) | Selected targets API and caller example |
+| [design-ranked-queues.md](design-ranked-queues.md) | Ranked queues API and caller example |
+| [design-occurrence-memo.md](design-occurrence-memo.md) | Occurrence memo API and caller example |
+| [design-immutable-stack.md](design-immutable-stack.md) | Immutable stack API and caller example |
 | [spec.md](spec.md) | Execution order and cleanup of pending Tasks and steps |
 | [spec-snapshot.md](spec-snapshot.md) | Lookup, change and changed-key traversal steps, invariants and cost |
 | [spec-tables.md](spec-tables.md) | Table evaluation order, invariants, termination |
+| [spec-rollback.md](spec-rollback.md) | Nested rollback rounds and undo order |
+| [spec-reuse.md](spec-reuse.md) | Reuse correspondence between recorded and current inputs |
+| [spec-selection.md](spec-selection.md) | Partial selection steps and invariants |
+| [spec-ranked-queues.md](spec-ranked-queues.md) | Ranked queue order and complexity |
+| [spec-occurrence-memo.md](spec-occurrence-memo.md) | Occurrence selection and invalidation |
 | [spec-failure-recorder.md](spec-failure-recorder.md) | Failure recording steps |
 | [spec-timed-scope.md](spec-timed-scope.md) | Start, body and completion order |
 | [spec-history.md](spec-history.md) | Entry, bound and exit steps of the history |
