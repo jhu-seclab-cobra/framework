@@ -19,6 +19,8 @@
 | [design-ranked-queues.md](design-ranked-queues.md) | Ranked queues API and caller example |
 | [design-occurrence-memo.md](design-occurrence-memo.md) | Occurrence memo API and caller example |
 | [design-immutable-stack.md](design-immutable-stack.md) | Immutable stack API and caller example |
+| [design-scoped-result.md](design-scoped-result.md) | Scoped result: one result visible to a lookup during one synchronous step |
+| [design-record-graph.md](design-record-graph.md) | Record graph traversal, union and retained IDs |
 | [spec.md](spec.md) | Execution order and cleanup of pending Tasks and steps |
 | [spec-snapshot.md](spec-snapshot.md) | Lookup, change and changed-key traversal steps, invariants and cost |
 | [spec-tables.md](spec-tables.md) | Table evaluation order, invariants, termination |
@@ -31,6 +33,8 @@
 | [spec-timed-scope.md](spec-timed-scope.md) | Start, body and completion order |
 | [spec-history.md](spec-history.md) | Entry, bound and exit steps of the history |
 | [spec-label-record.md](spec-label-record.md) | Label record and lineage steps |
+| [spec-scoped-result.md](spec-scoped-result.md) | Scoped result execution |
+| [spec-record-graph.md](spec-record-graph.md) | Visiting, union and collection steps |
 | [impl.md](impl.md) | Reflection API findings and build dependencies |
 | [glossary/index.md](glossary/index.md) | Established terms and entry files |
 | [llms.txt](llms.txt) | Agent-facing documentation entry point |
