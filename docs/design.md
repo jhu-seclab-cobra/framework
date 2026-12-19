@@ -56,6 +56,7 @@
 | Method | Behavior | Input | Output |
 |--------|----------|-------|--------|
 | `dispatch(forTask: ITask.ID)` | Returns registered Worker or null. | `forTask: ITask.ID` | `W?` |
+| `dispatch(forTask: ITask.ID, fallback: ITask.ID)` | Returns Worker registered for `forTask`, else for `fallback`, or null. | `forTask`, `fallback: ITask.ID` | `W?` |
 | `register(forTask: ITask.ID, toWorker: W, mode: RegisterMode = ATTACH)` | Associates Worker with Task ID per `mode`. Omitted `mode` is `ATTACH`. | `forTask`, `toWorker`, `mode` | Unit |
 
 ### `RegisterMode`

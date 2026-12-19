@@ -28,6 +28,18 @@ public interface IDispatcher<W : IWorker<*, *>> {
     public fun dispatch(forTask: ITask.ID): W?
 
     /**
+     * Returns the worker registered for [forTask], or, when none is registered, for [fallback].
+     *
+     * @param forTask The [ITask.ID] of the task to dispatch.
+     * @param fallback The fallback [ITask.ID] tried when [forTask] has no registered worker.
+     * @return The [W] registered for [forTask], else for [fallback], or null if neither is registered.
+     */
+    public fun dispatch(
+        forTask: ITask.ID,
+        fallback: ITask.ID,
+    ): W? = dispatch(forTask) ?: dispatch(fallback)
+
+    /**
      * Registers a worker for a specific task identifier.
      * Default mode is [RegisterMode.ATTACH].
      *
