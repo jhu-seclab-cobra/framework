@@ -43,6 +43,8 @@
 | [spec-live-counts.md](spec-live-counts.md) | Live count update steps |
 | [spec-active-entries.md](spec-active-entries.md) | Active entry lookup and entry steps |
 | [spec-rounds.md](spec-rounds.md) | Round order, commit and rollback steps |
+| [design-result-worklist.md](design-result-worklist.md) | Result worklist API and caller example |
+| [spec-result-worklist.md](spec-result-worklist.md) | Result worklist evaluation, reduction order and invariants |
 | [impl.md](impl.md) | Reflection API findings and build dependencies |
 | [glossary/index.md](glossary/index.md) | Established terms and entry files |
 | [llms.txt](llms.txt) | Agent-facing documentation entry point |
