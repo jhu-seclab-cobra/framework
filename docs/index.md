@@ -23,6 +23,8 @@
 | [design-record-graph.md](design-record-graph.md) | Record graph traversal, union and retained IDs |
 | [design-keyed-worklist.md](design-keyed-worklist.md) | Keyed worklist API and caller example |
 | [design-live-counts.md](design-live-counts.md) | Live counts API and caller example |
+| [design-active-entries.md](design-active-entries.md) | Active entries API and caller example |
+| [design-rounds.md](design-rounds.md) | Repeated rounds API and caller example |
 | [spec.md](spec.md) | Execution order and cleanup of pending Tasks and steps |
 | [spec-snapshot.md](spec-snapshot.md) | Lookup, change and changed-key traversal steps, invariants and cost |
 | [spec-tables.md](spec-tables.md) | Table evaluation order, invariants, termination |
@@ -39,6 +41,8 @@
 | [spec-record-graph.md](spec-record-graph.md) | Visiting, union and collection steps |
 | [spec-keyed-worklist.md](spec-keyed-worklist.md) | Keyed worklist enqueue and take steps |
 | [spec-live-counts.md](spec-live-counts.md) | Live count update steps |
+| [spec-active-entries.md](spec-active-entries.md) | Active entry lookup and entry steps |
+| [spec-rounds.md](spec-rounds.md) | Round order, commit and rollback steps |
 | [impl.md](impl.md) | Reflection API findings and build dependencies |
 | [glossary/index.md](glossary/index.md) | Established terms and entry files |
 | [llms.txt](llms.txt) | Agent-facing documentation entry point |
