@@ -45,6 +45,8 @@
 | [spec-rounds.md](spec-rounds.md) | Round order, commit and rollback steps |
 | [design-result-worklist.md](design-result-worklist.md) | Result worklist API and caller example |
 | [spec-result-worklist.md](spec-result-worklist.md) | Result worklist evaluation, reduction order and invariants |
+| [design-postorder.md](design-postorder.md) | Post-order task worklist API and caller example |
+| [spec-postorder.md](spec-postorder.md) | Post-order task walk order, invariants and complexity |
 | [impl.md](impl.md) | Reflection API findings and build dependencies |
 | [glossary/index.md](glossary/index.md) | Established terms and entry files |
 | [llms.txt](llms.txt) | Agent-facing documentation entry point |
