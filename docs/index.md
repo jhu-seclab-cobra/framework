@@ -49,6 +49,10 @@
 | [spec-postorder.md](spec-postorder.md) | Post-order task walk order, invariants and complexity |
 | [design-active-frames.md](design-active-frames.md) | Active frame stack classes, group close and caller example |
 | [spec-active-frames.md](spec-active-frames.md) | Active frame registration, group, reader and group close steps |
+| [design-operand-read.md](design-operand-read.md) | Operand read cases and combinators |
+| [spec-operand-read.md](spec-operand-read.md) | Read precedence and query order |
+| [design-transfer-result.md](design-transfer-result.md) | Transfer result and factory |
+| [spec-transfer-result.md](spec-transfer-result.md) | Continuation sets and completion without a successor |
 | [impl.md](impl.md) | Reflection API findings and build dependencies |
 | [glossary/index.md](glossary/index.md) | Established terms and entry files |
 | [llms.txt](llms.txt) | Agent-facing documentation entry point |

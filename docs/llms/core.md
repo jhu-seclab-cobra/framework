@@ -34,6 +34,22 @@ check(checkNotNull(dispatcher.dispatch(task.uid)).work(task))
 
 - **`IWorker<T, R>.work(task: T): R`** — Synchronous. Result type `R` determined by caller.
 
+- **`OperandRead<out T>`** — Sealed read result with five cases: `Value<T>(value: T)` holds one delivered payload; `Missing` means the optional input was omitted; `Absent` means the requested binding is absent; `Bottom` means the completed read has no result; `Pending` means the query has yet to complete.
+
+- **`inline fun <T, R> OperandRead<T>.mapRead(transform: (T) -> R): OperandRead<R>`** — Wraps the transformed payload in `Value`. Other cases pass through without calling `transform`.
+
+- **`inline fun <T, R> OperandRead<T>.thenRead(next: (T?) -> OperandRead<R>): OperandRead<R>`** — Returns the dependent read of the payload, or of null for `Missing`. Returns `Pending` for incomplete input and `Bottom` for `Absent` or `Bottom` without calling `next`.
+
+- **`inline fun <A, B, R> combineReads(left: OperandRead<A>, right: OperandRead<B>, finish: (A?, B?) -> R): OperandRead<R>`** — Calls `finish` once when both inputs supply arguments; otherwise returns `Pending` or `Bottom`.
+
+- **`fun <T> Sequence<OperandRead<T>>.collectReads(): OperandRead<List<T?>>`** — Consumes a finite sequence once and returns the ordered list or the aggregate case.
+
+- **`TransferResult<K : Any>`** — Exposes `continuations: Set<K>` and `completesWithoutSuccessor: Boolean`. The constructor is private; equality uses both properties.
+
+- **`TransferResult.Factory<K : Any>(normal: K, exceptional: K)`** — Fixes the two kinds and supplies `applied` (normal only), `bottom` (no continuation), `noContinuation` (no continuation, completes without a successor) and `mayRaise` (normal then exceptional). Throws `IllegalArgumentException` for equal kinds.
+
+- **`TransferResult.Factory<K>.noNormal(continuations: Set<K>): TransferResult<K>`** — Accepts a nonempty set excluding the normal kind. Throws `IllegalArgumentException` otherwise.
+
 - **`RegisterMode`** — Selects the [Registration Mode](../glossary/glossary-dispatch.md#registration-mode) for a repeated key.
 
 - **`IDispatcher<W : IWorker<*, *>>`** — Routes Tasks to Workers.

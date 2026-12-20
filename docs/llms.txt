@@ -17,7 +17,7 @@
 
 ## Core API
 
-- [Core](llms/core.md): `ITask`, `TaskWorklist`, `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`.
+- [Core](llms/core.md): `ITask`, `TaskWorklist`, `IWorker`, `IDispatcher`, `RegisterMode`, `AbcDispatcher`, `AbcWorkshop`, `WorkLicense`, `OperandRead`, `TransferResult`.
 
 ## Optional
 

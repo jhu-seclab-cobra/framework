@@ -6,7 +6,7 @@
 Static analysis and interpretation systems dispatch heterogeneous node types to specialized handlers. Without a structured dispatch mechanism, handlers become coupled to the traversal engine. A common abstraction decouples Task identification from Task execution.
 
 **System Role**
-The framework library provides Task scheduling, Task dispatch, Worker registration, and annotation-based discovery for all COBRA analysis modules.
+The framework library provides Task scheduling, Task dispatch, Worker registration, and annotation-based discovery for all COBRA analysis modules. It also supplies generic operand reads and transfer results; callers define payloads, continuation kinds and routing.
 
 **Data Flow**
 - **Inputs:** Tasks (typed units of work with identifiers) from analysis modules.
@@ -14,8 +14,8 @@ The framework library provides Task scheduling, Task dispatch, Worker registrati
 - **Connections:** [Analysis module] → [Dispatcher] → [Worker] → [Result]
 
 **Scope Boundaries**
-- **Owned:** Task identification, scheduling through a Task worklist, Worker licensing, Worker dispatch, registration modes, Workshop discovery.
-- **Not Owned:** Concrete Task/result definitions, AST structures, analysis algorithms, graph construction, selection of child Tasks, concurrency.
+- **Owned:** Task identification, scheduling through a Task worklist, Worker licensing, Worker dispatch, registration modes, Workshop discovery, the generic `OperandRead` cases with their combinators, the generic `TransferResult` with its factory.
+- **Not Owned:** Read payloads, continuation kinds and successor routing, concrete Task/result definitions, AST structures, analysis algorithms, graph construction, selection of child Tasks, concurrency.
 
 ## 2. Concepts
 
