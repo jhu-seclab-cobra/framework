@@ -30,5 +30,5 @@ Every lookup, change and traversal step descends one bit, so a path ends after 3
 
 - A lookup visits at most 33 cells. An absent path ends earlier.
 - A change visits 33 cells and allocates at most 33 new cells, one per level of its path, and no other cell. An equal replacement allocates none, and a removal allocates at most 32.
-- A changed-key traversal visits only the cells that the two snapshots do not share. Per differing leaf it visits at most 33 cells, so a traversal visits at most 33 times the number of differing leaves.
+- A changed-key traversal visits only the cells that the two snapshots do not share. Count one visit per pair of cells with different identities, even when the entries compare equal. For u leaf positions with different identities, at most 33u pairs are visited.
 - Space for one snapshot beyond the cells it shares is at most 33 cells per change since the snapshot it derives from.

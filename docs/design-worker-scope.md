@@ -26,7 +26,7 @@
 
 ## Exception / Error Types
 
-No custom exceptions. Exceptions from `scope` or `work(task)` propagate directly to the caller.
+No custom exceptions. The caller’s `scope` decides how often to invoke the body and whether to catch Worker failures. `workIn` propagates exceptions escaping `scope`.
 
 ## Cost
 

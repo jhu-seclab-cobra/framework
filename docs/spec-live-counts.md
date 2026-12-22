@@ -29,8 +29,8 @@ Select the innermost ready owner:
 ## Invariants
 
 - A count never becomes negative.
-- An unowned scope with count 0 has no entry.
-- An owner stays in `affected` until a selection finds it not ready, so it is considered again after it becomes ready.
+- A successful update removes the affected entry if it is unowned and its new count is zero. A rejected first update leaves a zero entry.
+- Selection drops rejected owners. An update to an owned scope marks its owner again.
 - `updates` grows by one for each scope an update reaches.
 
 ## Termination
@@ -39,7 +39,7 @@ An update along labels ends when `parent` returns null, so a caller's `parent` h
 
 ## Complexity
 
-An update is O(1). An update along labels is O(h) for a chain of h labels. A selection is O(a) for a affected owners.
+An update is O(1). An update along labels is O(h) for a chain of h labels. For `a` affected owners, selection takes O(a) time and O(a) temporary space, assuming constant-time callbacks and expected constant-time set operations.
 
 ## Edge Cases
 

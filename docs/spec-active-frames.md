@@ -26,7 +26,7 @@ State: `indices`, a sorted map from index to frame; `nextIndex`, an integer that
 ## Invariants
 
 - `indices` holds at most one frame per index, and a frame registered by `add` stays until `remove` or a replacement.
-- `lowlink` of a frame never rises: `read` only lowers it, and the stack never sets it.
+- The stack changes a lowlink only in `read`, which assigns the smaller of the two lowlinks to the reader.
 - `read` changes the lowlink of `reader` only, and adds to the reader sets of `supplier` only.
 - Of the three callbacks of `closeGroup`, one runs. Each test of step 8 stops at its first member that passes, and every `hasChange` test of the group runs before the first `isWaiting` test.
 
@@ -43,5 +43,5 @@ With `n` registered frames, `add`, `remove`, `isRegistered` and one lookup of st
 - `group(root)` of an unregistered `root` returns the registered frames at or above its index; the list is empty when none is.
 - `add` of a frame under a taken index replaces the earlier frame; the replaced frame is no longer registered, and its readers entries stay in other frames until `dropReadersFrom` removes them.
 - `read` of a frame onto itself lowers nothing and records the frame as its own reader.
-- `read` of the same pair again leaves both sets unchanged.
+- A repeated read with the same supplier, reader and output leaves an existing reader membership unchanged. A different output can add a membership.
 - An exception of a callback of `closeGroup` reaches the caller; the stack is unchanged by the close itself.

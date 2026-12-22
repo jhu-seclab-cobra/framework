@@ -148,7 +148,7 @@ Mode extraction (`registerTo`):
 ## Exception / Error Types
 
 No custom exceptions. Error conditions:
-- `IDispatcher.dispatch` returns `null` for unregistered Task IDs.
+- `IDispatcher.dispatch` returns `null` when the requested Task ID is absent and either no fallback was supplied or the fallback also misses.
 - `WorkLicense.getTaskID(Annotation)` throws `IllegalStateException` if the annotation class lacks a primary constructor or a constructor parameter has no matching property.
 - `AbcWorkshop.licensedWorkers` / `registerTo` throw `IllegalStateException` for a licensed property whose value is null, naming the Workshop class and property.
 - `AbcWorkshop.registerTo` throws `IllegalStateException` when a `RegisterMode`-typed annotation property holds a non-`RegisterMode` value.

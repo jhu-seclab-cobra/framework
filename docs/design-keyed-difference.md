@@ -2,7 +2,7 @@
 
 ## Design Overview
 
-The file `KeyedDifference.kt` in module `framework` (package `edu.jhu.cobra.framework`) declares one function, `List<T>.itemsMissingFrom(other, key)`. It lists the items of one list whose key occurs in no item of another list of the same type. The caller supplies the key, so the function knows no item type.
+Module `framework` exports the public function `List<T>.itemsMissingFrom(other, key)` in `edu.jhu.cobra.framework`. It lists the items of one list whose key occurs in no item of another list of the same type. The caller supplies the key, so the function knows no item type.
 
 ## Function Specifications
 

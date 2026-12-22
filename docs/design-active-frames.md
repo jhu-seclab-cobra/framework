@@ -42,7 +42,7 @@ A subclass overrides `add` and `remove` to keep its own indexes beside the regis
 
 ## Exception / Error Types
 
-`root` throws `NoSuchElementException` when a lowlink it reaches names no registered frame. No other member throws; `read` checks neither frame, and `remove` of an unregistered index does nothing.
+`root` throws `NoSuchElementException` when a lowlink it reaches names no registered frame. `closeGroup` propagates callback failures. `read` accepts unregistered frames and `remove` ignores an absent index.
 
 ## Cost
 

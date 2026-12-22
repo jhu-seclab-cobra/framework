@@ -10,7 +10,7 @@
 - **Visibility**: Public (`explicitApi()`), package `edu.jhu.cobra.framework`, module `framework`. It is not thread safe: every call and every step runs on one thread, so it takes no lock.
 - **Named values**: None introduced.
 
-## Class Specifications
+## Class / Type Specifications
 
 ### `ScopedResult<K, R>`
 
@@ -27,7 +27,7 @@
 
 **Input:** `matches` is called once per lookup, only while a pair is visible; the asked key type `A` may differ from `K`. No constraint on keys.
 
-**Errors:** None of its own. An exception of `step` or of `matches` propagates; a `deliver` always restores the previous pair first.
+**Errors:** None of its own. A failing `matches` throws to the caller of `at`. When the step exits, `deliver` restores the saved pair before returning or propagating a failure.
 
 ## Exception / Error Types
 

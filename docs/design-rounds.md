@@ -29,7 +29,7 @@
 - Opens the outer buffer, runs rounds until `grow` returns false, commits the outer buffer and returns the result of the last round.
 - Each round commits its buffer before `grow` runs.
 - A round closes its `records` with `keep` true only when its result is stable. An exception of `traverse` or `grow` closes them with `keep` false.
-- An exception of any step discards the outer buffer, and with it every round's writes; `retire` is not called for the failing round.
+- A failure before `retire` skips that call. A failure in `retire` propagates after the call has begun. In either case, cleanup discards the outer buffer if it is still open.
 
 **Input:** `traverse` and `grow` may be called any number of times; `beforeRound` and `retire` are called once per round and once per unstable round.
 

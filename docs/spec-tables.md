@@ -15,14 +15,14 @@ Entries of [dependency tables](design-tables.md) grow from the entries they read
 ## Invariants
 
 - An entry is evaluated at its first read and afterwards only while stale or through `refresh`.
-- An entry that read no grown entry is not evaluated again.
+- Stabilization refreshes only stale entries. Explicit refresh and the initial evaluation of a solve can also evaluate an unchanged entry.
 - The first read of each entry in an evaluation fixes its clock value, so a growth between two reads of one evaluation leaves that evaluation stale.
 - The call stack of one evaluation never holds more evaluations than the nesting limit; the evaluations nest in the order of the reads that start them, so the results equal those of a stack with no limit.
 
 ## Termination
 
-Each entry's value only grows, so a solve ends when the values are finite and each `update` returns false for an unchanged input. Each round of step 5 evaluates only stale entries, and an entry is stale only after a growth, so the rounds are bounded by the number of growths.
+A solve terminates if there are finitely many entries, each grows finitely often, each update terminates and a refresh clears staleness in the absence of further growth. After the last growth, each refresh of a stale entry clears its staleness and none becomes stale again.
 
 ## Complexity
 
-A first read costs one evaluation and one map insert by the caller. Each round of step 5 costs one `tarjanScc` over the registered entries and their dependences, and one evaluation per stale entry. The library adds no work per read beyond the observer call. A hand-off to a new thread costs one thread start and join, and the stack depth is at most the nesting limit per thread.
+Each read reports to the observer if present, checks the evaluation count and refreshes an unevaluated entry. With a running reader, it advances the clock and records the first read time for that dependence. Each round of step 5 calls `tarjanScc` once and repeatedly checks each component for stale entries. A round can refresh the same entry more than once. A hand-off to a new thread costs one thread start and join, and the stack depth is at most the nesting limit per thread.

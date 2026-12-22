@@ -6,7 +6,7 @@
 - A [Worker](glossary/glossary-dispatch.md#worker) can return a result from a factory shared by its callers. The callers supply the kinds and route successors.
 - The factory owns [construction and validation](spec-transfer-result.md). Invalid arguments raise `IllegalArgumentException`.
 
-## Class Specifications
+## Class / Type Specifications
 
 ### `TransferResult<K : Any>`
 

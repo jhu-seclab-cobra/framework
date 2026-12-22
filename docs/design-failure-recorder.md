@@ -32,19 +32,19 @@
 
 | Method | Behavior | Input | Output |
 |---|---|---|---|
-| `record(error, failure)` | Rethrows `error` unchanged when the recorder fails fast, or `error` is a `CancellationException` or an `InterruptedException`. Otherwise calls `failure()` once, keeps its result, then calls `recorded` with it. When `failure()` throws, rethrows `error` with that exception attached as suppressed and keeps nothing. | `error: Exception`, `failure: () -> F` | `Unit` |
+| `record(error, failure)` | Rethrows `error` in fail-fast mode or when `error` is a `CancellationException` or an `InterruptedException`. Otherwise calls `failure()` once, stores the result and calls `recorded` with it. If the factory throws an `Exception`, the recorder tries to add it to `error` as a suppressed exception and rethrows `error`. | `error: Exception`, `failure: () -> F` | `Unit` |
 | `all` | A snapshot of the kept failures in the order they were kept. | None | `List<F>` |
 | `didPropagate(error)` | False when tracking is off. Otherwise true for an exception `record` rethrew, and for an exception of the same class whose direct cause is a rethrown exception. | `error: Exception` | `Boolean` |
 
-`failure` runs only for a failure that is kept, so a caller pays for locating the failing unit only then. A rethrown exception is the one object the caller passed in, never a wrapper, so a caller's own `catch` of its class still matches.
+The factory runs after the propagation checks. A factory failure leaves no recorded result. A rethrown exception is the one object the caller passed in, never a wrapper, so a caller's own `catch` of its class still matches.
 
 ## Exception / Error Types
 
 No custom exceptions. `record` throws:
-- `error` itself when the recorder fails fast, when `error` is a cancellation or an interruption, or when `failure()` throws. In the last case the exception of `failure()` is in `error.suppressed`.
+- The original `error` in fail-fast mode, on cancellation or interruption, or when the factory throws an `Exception`.
 - The exception of `recorded`, after the failure is kept and listed by `all`.
 
-An `Error` is not an `Exception` and never reaches `record`.
+The `error` argument must be an `Exception`. An `Error` thrown by the factory or reporting callback escapes directly.
 
 ## Caller Examples
 

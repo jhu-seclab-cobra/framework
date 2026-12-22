@@ -41,7 +41,7 @@ The URI of a path is its text split at the file system separator, each segment e
 
 ## Exception / Error Types
 
-None defined. Every input is valid.
+None defined. The builder copies `kind` when supplied and does not validate it against the SARIF schema.
 
 ## Caller Example
 

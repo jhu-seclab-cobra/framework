@@ -57,7 +57,7 @@
 
 ## Exception / Error Types
 
-No custom exceptions. Callback exceptions propagate directly without partial writes or suppression.
+No custom exceptions. Callback exceptions propagate unchanged. Earlier callback side effects remain.
 
 ## Cost
 

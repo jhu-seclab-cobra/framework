@@ -27,7 +27,7 @@ For `H : BoundedHistory<E>`. Returns `whole(entered)` while every entered edge f
 | `depth` | At least 1. |
 | `whole`, `truncated` | Pure functions of the list they receive; `enter` calls exactly one of them. |
 
-Cost: one new list of at most `depth + 1` edges and one more of at most `depth` edges when truncating.
+For m input edges the first copy holds m + 1 edges. Truncation copies at most `depth` edges.
 
 ## Exception / Error Types
 

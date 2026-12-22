@@ -15,13 +15,13 @@ The class holds no domain type: the item type and the key type are parameters, a
 | Member | Input and behavior | Output |
 |---|---|---|
 | `enqueue(item: T)` | Adds `item` at the end of the queue of its key. An item already pending keeps its place and the size does not grow. An item whose key has no queue admits that queue. | `Unit` |
-| `rankBy(order: Map<K, Int>)` | Uses `order` as the rank of each key from now on, and orders the nonempty queues again. A key absent from `order` ranks last. The map is read on demand, so the caller leaves it unchanged until the next call. | `Unit` |
+| `rankBy(order: Map<K, Int>)` | Uses `order` as the rank of each key from now on, and orders the nonempty queues again. A key absent from `order` ties with keys ranked `Int.MAX_VALUE`. See [Ranked queue ordering](spec-ranked-queues.md). The map is read on demand, so the caller leaves it unchanged until the next call. | `Unit` |
 | `dequeue()` | Removes the first item of the first queue by rank. | `T?`, null when nothing is pending |
 | `remove(item: T)` | Removes `item` wherever it stands in its queue. | `Boolean`, false when `item` is not pending |
 | `pendingItems()` | Lists the pending items in queue admission order, then in queue order. | `Set<T>`, a new set |
 | `size` | The number of pending items. | `Int` |
 | `keyCount` | The number of keys with a pending item. | `Int` |
-| `isEmpty()`, `isNotEmpty()` | Whether any item is pending. | `Boolean` |
+| `isEmpty()`, `isNotEmpty()` | `isEmpty()` tests whether size is zero. `isNotEmpty()` tests whether size is positive. | `Boolean` |
 
 `dequeue` takes the head by rank without reading the rank map; it reads the map only when the taken item empties its queue, to restore the order of the other queues. `remove` is the way for a caller to take an item other than the head, for example to force an order in a test: the caller reads `pendingItems()`, chooses one, and passes it to `remove`.
 

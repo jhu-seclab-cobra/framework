@@ -16,12 +16,12 @@ Input: a start step, a body and a completion step. Output: the result of the bod
 
 - The completion step runs at most once, and exactly once when the start step returns.
 - The completion step never runs before the body ends.
-- The thrown exception passed to the completion step is the object the body threw, and the caller receives that object.
+- `complete` receives the original exception from the body. The caller receives that exception if `complete` returns normally. A failure in `complete` replaces the body’s outcome.
 - The elapsed time is read after the body ends and before the completion step starts, from one monotonic mark, so it never decreases.
 
 ## Termination
 
-The scope calls each of its three steps at most once and has no loop. It ends when the body ends.
+The scope calls each of its three steps at most once and has no loop. The scope ends if start throws or when completion returns or throws after the body exits.
 
 ## Complexity
 

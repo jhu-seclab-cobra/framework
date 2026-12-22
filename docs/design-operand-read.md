@@ -6,7 +6,7 @@
 - A [Worker](glossary/glossary-dispatch.md#worker) can return a read result. The caller decides which input to query and what a delivered payload means.
 - Four public functions transform results or [combine reads](spec-operand-read.md). They introduce no exception type or configuration.
 
-## Class Specifications
+## Class / Type Specifications
 
 | Case | State and meaning |
 |---|---|

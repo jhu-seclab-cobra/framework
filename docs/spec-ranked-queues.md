@@ -6,7 +6,7 @@ A [ranked queues](design-ranked-queues.md) instance receives items, each with a 
 
 ## Steps
 
-State: a map from key to queue (a set of items in insertion order and the admission number of the queue), a rank map, a counter of admissions, and a heap of the nonempty queues ordered by rank, then by admission number. A key absent from the rank map has the rank larger than every other rank.
+State: a map from key to queue (a set of items in insertion order and the admission number of the queue), a rank map, a counter of admissions, and a heap of the nonempty queues ordered by rank, then by admission number. An absent key has rank `Int.MAX_VALUE` and ties with keys explicitly assigned that rank. Admission order breaks ties.
 
 1. `enqueue(item)`: let key be the key of the item. If no queue exists for key, create it with the next admission number and insert it in the heap. Add the item to the queue; if it was not yet in the queue, increase the size.
 2. `rankBy(order)`: store `order` as the rank map, empty the heap and insert every queue again.

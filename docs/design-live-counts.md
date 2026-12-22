@@ -30,7 +30,7 @@ An open class with `var count: Int` (never negative) and `var owner: O?`. A call
 
 ## Cost
 
-`update` costs one map lookup, plus one map removal for a dropped count. `updateAlong` costs one `update` for each label it visits and allocates nothing besides the scope keys `scopeOf` builds. `innermostReady` costs one `isReady` call and one `priority` call for each affected owner, and one list of the ready owners.
+`update` costs one map lookup, plus one map removal for a dropped count. `updateAlong` calls `update` once per visited label. Each update creates a `LiveCount` if the scope has no entry. `innermostReady` calls `isReady` once per affected owner and collects the ready owners in a list. It compares priorities only when at least two owners are ready.
 
 ## Caller Examples
 

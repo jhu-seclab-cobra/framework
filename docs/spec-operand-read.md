@@ -2,7 +2,7 @@
 
 ## Problem
 
-Given a finite sequence of independent [read results](design-operand-read.md#class-specifications), produce one result that keeps the order of the inputs. Every query must run even when an earlier result prevents a list from being returned. A later incomplete query can still change the result.
+Given a finite sequence of independent [read results](design-operand-read.md#class--type-specifications), produce one result that keeps the order of the inputs. Unless iteration throws, consume every query even after a result rules out a list. A later incomplete query can still change the result.
 
 ## Steps
 

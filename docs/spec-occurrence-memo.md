@@ -21,7 +21,7 @@ State: a map from an occurrence to a result or to the invalid marker; an occurre
 
 ## Termination
 
-Each step is one map operation.
+Recording performs a bounded number of map operations. Clearing traverses finite storage.
 
 ## Complexity
 

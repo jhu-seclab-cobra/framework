@@ -27,7 +27,7 @@ The public class `edu.jhu.cobra.framework.ReuseTable` in module `framework` keep
 
 ## Exception / Error Types
 
-None. Every failure to reuse is the null result of `find`.
+None. A miss or a declined relocation returns null. Exceptions from `relocate` propagate.
 
 ## Caller Examples
 

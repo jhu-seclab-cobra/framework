@@ -26,8 +26,8 @@ Input: an exception `error` and a factory `failure`.
 
 ## Termination
 
-`record` makes one factory call and at most one callback call, and has no loop. `didPropagate` scans the queue of rethrown exceptions once.
+`record` calls the factory at most once and calls `recorded` only after appending the result. `didPropagate` scans the queue of rethrown exceptions once.
 
 ## Complexity
 
-Let `p` be the number of rethrown exceptions and `k` the number of kept failures. `record` costs one queue append, O(1), plus the factory and the callback. `all` copies the queue, O(k). `didPropagate` is O(p) with tracking on and O(1) with it off. Storage is O(k + p); the recorder frees nothing before it is dropped.
+Let `p` be the number of rethrown exceptions and `k` the number of kept failures. `record` makes at most one O(1) queue append, plus any factory and callback work. Propagation with tracking disabled appends nothing. `all` copies the queue, O(k). `didPropagate` is O(p) with tracking on and O(1) with it off. Storage is O(k + p); the recorder frees nothing before it is dropped.

@@ -2,7 +2,7 @@
 
 ## Problem
 
-Input: a root [Task](glossary/glossary-dispatch.md#task) `root`, a child-mapping function `children: (T) -> Sequence<T>` and a visit function `visit: (T) -> Unit`. Output: an undrained [Task worklist](glossary/glossary-dispatch.md#task-worklist) holding `root` such that draining it visits every reachable Task in post-order. The walk is correct when every descendant of a Task is visited before that Task, earlier siblings and their descendants are visited before later siblings, `children` and `visit` each run once per reached Task (and never before `drain` or on unreached Tasks), separate calls hold no shared state, and exceptions follow [Task scheduling](spec.md).
+Input: a root [Task](glossary/glossary-dispatch.md#task) `root`, a child-mapping function `children: (T) -> Sequence<T>` and a visit function `visit: (T) -> Unit`. Output: an undrained [Task worklist](glossary/glossary-dispatch.md#task-worklist) holding `root` such that draining it visits every reachable Task in post-order. On a successful drain, `children` and `visit` each run once per queued occurrence, including each occurrence of a shared child. Each visit follows all descendants in sibling order. No callback runs before `drain` or for an unreached Task. Separate calls share no traversal state. Exceptions follow [Task scheduling](spec.md).
 
 ## Steps
 
@@ -20,7 +20,7 @@ Input: a root [Task](glossary/glossary-dispatch.md#task) `root`, a child-mapping
 
 ## Termination
 
-Termination holds under the conditions of [Task scheduling](spec.md#termination): if the reachable descendant graph from `root` under `children` is finite and every `children` and `visit` call returns, each Task runs `children` once and `visit` once before the drain completes.
+For [Task scheduling](spec.md#termination) to finish, the expansion must contain finitely many child occurrences, each child sequence must be finite and all callbacks must terminate. A reachable cycle can generate new occurrences indefinitely.
 
 ## Complexity
 

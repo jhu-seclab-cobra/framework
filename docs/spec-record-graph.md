@@ -44,4 +44,4 @@ Each record enters `visited` at most once and adds its operands once, so the vis
 
 ## Complexity
 
-Visit: one identity set and one stack, O(V + A) for V reachable records and A operand references. Union: one identity set and one merge per key of each distinct part. Collection: the visit plus one `resolve` call for each node read, with the use node skipped when it equals the operation node. None of them copies a record or a member map beyond the merged map of the union.
+For s start positions, V distinct reachable records and A operand references, a full visit takes O(s + V + A) expected time and space. Union scans part positions until a missing part or the end. Each merge copies the accumulated set for its key, so merging disjoint singleton sets at one key can take quadratic time. Collection: the visit plus one `resolve` call for each node read, with the use node skipped when it equals the operation node. None of them copies a record or a member map beyond the merged map of the union.

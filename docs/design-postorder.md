@@ -6,7 +6,7 @@
 - **Relationships**: Builds a fresh [Task worklist](design-worklist.md) (`TaskWorklist<T>`) for a post-order walk starting at one root [Task](glossary/glossary-dispatch.md#task) and queues that root without draining. [Post-order task walk](spec-postorder.md) defines the visit order and guarantees.
 - **Abstract**: None.
 - **Exceptions**: None defined. Exceptions thrown by `children` or `visit` propagate out of `TaskWorklist.drain`, discard pending work and leave the worklist reusable; a nested `drain` on the same instance throws `IllegalStateException`.
-- **Dependency roles**: Helper: `postorderWorklist`. Scheduler: `TaskWorklist<T>`. The caller supplies `root`, `children` and `visit`, and runs `drain()` in whatever scope it needs.
+- **Dependency roles**: Helper: `postorderWorklist`. Scheduler: `TaskWorklist<T>`. The caller supplies `root`, `children` and `visit` and calls `drain()` to start traversal.
 - **Visibility**: Public and `inline` (`explicitApi()`), package `edu.jhu.cobra.framework`, module `framework`. Inlines `children` and `visit` into the `TaskWorklist` callback without allocating separate lambda wrappers at the call site.
 - **Named values**: None introduced.
 

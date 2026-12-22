@@ -2,7 +2,7 @@
 
 ## Problem
 
-Input: a [Worker](glossary/glossary-dispatch.md#worker), a [Task](glossary/glossary-dispatch.md#task), a `scope` taking a commit predicate and a zero-argument body, and a commit predicate `commitIf`. Output: the result returned by `scope`. Execution is correct when `scope` runs once with `commitIf` unchanged and a body that runs `work(task)` once, `commitIf` is never invoked outside `scope`, and any failure from `scope` or `work(task)` reaches the caller unchanged.
+Input: a [Worker](glossary/glossary-dispatch.md#worker), a [Task](glossary/glossary-dispatch.md#task), a `scope` taking a commit predicate and a zero-argument body, and a commit predicate `commitIf`. Output: the result returned by `scope`. `workIn` calls `scope` once with the original `commitIf` and never invokes the predicate itself. Each invocation of the body calls `work(task)` once. Only exceptions escaping `scope` reach the caller.
 
 ## Steps
 

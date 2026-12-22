@@ -25,6 +25,13 @@
 | [design-live-counts.md](design-live-counts.md) | Live counts API and caller example |
 | [design-active-entries.md](design-active-entries.md) | Active entries API and caller example |
 | [design-rounds.md](design-rounds.md) | Repeated rounds API and caller example |
+| [design-result-worklist.md](design-result-worklist.md) | Result worklist API and caller example |
+| [design-postorder.md](design-postorder.md) | Post-order task worklist API and caller example |
+| [design-active-frames.md](design-active-frames.md) | Active frame stack classes, group close and caller example |
+| [design-operand-read.md](design-operand-read.md) | Operand read cases and combinators |
+| [design-transfer-result.md](design-transfer-result.md) | Transfer result and factory |
+| [design-worker-scope.md](design-worker-scope.md) | Scoped Worker calls |
+| [design-worker-steps.md](design-worker-steps.md) | Ordered reads and conditional Worker continuation |
 | [spec.md](spec.md) | Execution order and cleanup of pending Tasks and steps |
 | [spec-snapshot.md](spec-snapshot.md) | Lookup, change and changed-key traversal steps, invariants and cost |
 | [spec-tables.md](spec-tables.md) | Table evaluation order, invariants, termination |
@@ -43,16 +50,13 @@
 | [spec-live-counts.md](spec-live-counts.md) | Live count update steps |
 | [spec-active-entries.md](spec-active-entries.md) | Active entry lookup and entry steps |
 | [spec-rounds.md](spec-rounds.md) | Round order, commit and rollback steps |
-| [design-result-worklist.md](design-result-worklist.md) | Result worklist API and caller example |
 | [spec-result-worklist.md](spec-result-worklist.md) | Result worklist evaluation, reduction order and invariants |
-| [design-postorder.md](design-postorder.md) | Post-order task worklist API and caller example |
 | [spec-postorder.md](spec-postorder.md) | Post-order task walk order, invariants and complexity |
-| [design-active-frames.md](design-active-frames.md) | Active frame stack classes, group close and caller example |
 | [spec-active-frames.md](spec-active-frames.md) | Active frame registration, group, reader and group close steps |
-| [design-operand-read.md](design-operand-read.md) | Operand read cases and combinators |
 | [spec-operand-read.md](spec-operand-read.md) | Read precedence and query order |
-| [design-transfer-result.md](design-transfer-result.md) | Transfer result and factory |
 | [spec-transfer-result.md](spec-transfer-result.md) | Continuation sets and completion without a successor |
+| [spec-worker-scope.md](spec-worker-scope.md) | Scope invocation order |
+| [spec-worker-steps.md](spec-worker-steps.md) | Read and continuation order |
 | [impl.md](impl.md) | Reflection API findings and build dependencies |
 | [glossary/index.md](glossary/index.md) | Established terms and entry files |
 | [llms.txt](llms.txt) | Agent-facing documentation entry point |

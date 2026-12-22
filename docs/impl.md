@@ -2,7 +2,7 @@
 
 ## APIs
 
-- **[kotlin-reflect]** `import kotlin.reflect.jvm.isAccessible` -- `KProperty1.isAccessible = true` before `get(...)` on private/protected workshop properties.
+- **[kotlin-reflect]** Set `KProperty1.isAccessible = true` before reading private or protected Workshop properties.
 - **[kotlin-reflect]** `import kotlin.reflect.full.declaredMemberProperties` -- properties declared on the concrete class only; inherited properties excluded.
 - **[kotlin-reflect]** `import kotlin.reflect.full.primaryConstructor` -- annotation parameter names; null for Java-only annotations.
 - **[kotlin-reflect]** `import kotlin.reflect.full.hasAnnotation` -- `annotation.annotationClass.hasAnnotation<WorkLicense>()` checks the meta-annotation.

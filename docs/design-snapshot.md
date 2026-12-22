@@ -12,7 +12,7 @@ The public classes `edu.jhu.cobra.framework.OrdinalIndex<K : Any>` and `edu.jhu.
 
 | Member | Behavior | Output |
 |---|---|---|
-| `register(key: K)` | Returns the ordinal of `key`; a new key takes the next ordinal, counted from 0. Throws `IllegalStateException` when no non-negative `Int` ordinal is left. | `Int` |
+| `register(key: K)` | Returns the ordinal of `key`; a new key takes the next ordinal, counted from 0. For a new key, throws `IllegalStateException` when the size reaches `Int.MAX_VALUE`. The last assignable ordinal is `Int.MAX_VALUE - 1`. | `Int` |
 | `ordinalOf(key: K)` | Returns the ordinal of `key` and registers nothing. | `Int?`, null for an unregistered key |
 | `size` | The number of registered keys. | `Int` |
 | `allocatedCells` | The number of cells that snapshots over this index created. | `Long` |

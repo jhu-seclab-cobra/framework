@@ -16,7 +16,7 @@ Take from `queue`:
 
 1. Remove the first slot of `queue`. If `queue` is empty, return null.
 2. If the slot is retired (its `work` is null), repeat from step 1.
-3. Retire the slot, remove the unit from `pending` under `keyOf(unit)` and return the unit.
+3. Retire the slot and remove the mapping for `keyOf(unit)`. If the removed value is not the same instance, fail with `IllegalStateException`. Otherwise return the unit.
 
 ## Invariants
 

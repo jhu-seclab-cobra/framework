@@ -25,7 +25,7 @@ Each call takes a constant number of steps besides `test`.
 
 ## Complexity
 
-`select` takes O(1) expected time besides `test`. `addTo` takes O(t) expected time for t selected targets over all sources, plus O(1) space per source that gained targets for its undo action.
+`select` takes O(1) expected time besides `test`. For t selected targets across all sources, `addTo` takes O(t) expected time. Undo actions retain O(a) space for the `a` targets newly added to `sink`.
 
 ## Reversible addition
 

@@ -10,6 +10,22 @@
 - **Visibility**: Public (`explicitApi()`), file `RecordGraph.kt`, package `edu.jhu.cobra.framework`, module `framework`. `NodeID` comes from commons-graph, which framework re-exports.
 - **Named values**: None introduced.
 
+## Class / Type Specifications
+
+### `RecordEnumerator<R : Any, U, D>`
+
+The caller implements it to say how a record graph is read. `U` is a use with an operation node and a use node. `D` is a relation between a source use and a destination use, with a storage ID.
+
+| Member | Gives |
+|---|---|
+| `operands(record)` | The records `record` refers to. |
+| `valueIds(record)` | The value nodes of `record`. |
+| `uses(record)` | The uses of `record`, once for each time it holds one. |
+| `relations(record)` | The relations of `record`. |
+| `operation(use)`, `node(use)` | The operation node and the use node of a use. |
+| `source(relation)`, `destination(relation)` | The uses at the two ends of a relation. |
+| `storageId(relation)` | The storage ID of a relation. |
+
 ## Function Specifications
 
 ### `Collection<R>.reachableRecords(operands): Sequence<R>`
@@ -39,20 +55,6 @@
 **Input:** `parts` may be empty; the union of no part is the result of `combine` with an empty map and no part. `members` reads the member map of a part.
 
 **Output:** The union, or null.
-
-### `RecordEnumerator<R, U, D>`
-
-The caller implements it to say how a record graph is read. `U` is a use with an operation node and a use node. `D` is a relation between a source use and a destination use, with a storage ID.
-
-| Member | Gives |
-|---|---|
-| `operands(record)` | The records `record` refers to. |
-| `valueIds(record)` | The value nodes of `record`. |
-| `uses(record)` | The uses of `record`, once for each time it holds one. |
-| `relations(record)` | The relations of `record`. |
-| `operation(use)`, `node(use)` | The operation node and the use node of a use. |
-| `source(relation)`, `destination(relation)` | The uses at the two ends of a relation. |
-| `storageId(relation)` | The storage ID of a relation. |
 
 ### `Collection<R>.retainedIds(enumerator, resolve, nodes): Set<Int>`
 

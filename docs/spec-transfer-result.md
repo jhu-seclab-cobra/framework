@@ -2,7 +2,7 @@
 
 ## Problem
 
-Given a normal kind, an exceptional kind and the ways a transfer can finish, construct its [result](design-transfer-result.md#class-specifications). A caller must distinguish infeasible input from completed work even when neither has a successor.
+Given a normal kind, an exceptional kind and the ways a transfer can finish, construct its [result](design-transfer-result.md#class--type-specifications). A caller must distinguish infeasible input from completed work even when neither has a successor.
 
 ## Steps
 
@@ -10,7 +10,7 @@ Given a normal kind, an exceptional kind and the ways a transfer can finish, con
 2. For infeasible input, return the empty set with the completion flag clear.
 3. For completed work without a successor, return the empty set with the flag set.
 4. For normal completion, return the normal kind alone or with the exceptional kind when both are possible. Clear the flag.
-5. For completion without a normal continuation, reject an empty set or a set containing the normal kind. Otherwise retain a snapshot of the supplied kinds in iteration order and clear the flag.
+5. For completion with successors but no normal continuation, call `noNormal`. It rejects an empty set or a set containing the normal kind. Otherwise retain a snapshot of the supplied kinds in iteration order and clear the flag.
 
 ## Invariants
 

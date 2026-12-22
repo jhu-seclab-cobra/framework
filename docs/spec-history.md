@@ -20,11 +20,11 @@ Let `entered` be the history's edges followed by the new edge.
 
 ## Termination
 
-`enter` copies at most `depth + 1` edges and calls one function once.
+The copy traverses the finite input list. Exactly one factory runs for a valid depth, and it must return for the operation to finish.
 
 ## Complexity
 
-Time and space are O(depth) per entry. A chain of n entries costs O(n * depth) in total and keeps O(depth) edges per history.
+With m input edges, a call takes O(m + 1) time and space excluding callbacks. Starting empty at fixed depth d, a chain of n entries takes O(nd) time and keeps at most d edges per history.
 
 ## Edge Cases
 

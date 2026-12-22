@@ -23,7 +23,7 @@ The repeated-declaration check for `subject` and `edges`:
 
 ## Invariants
 
-- A label holds at most one value across a record and its parents.
+- A record checks its own entries and its ancestors, never descendants. To keep one value per label throughout a chain, prevent conflicting parent writes after a fork.
 - A fork stores nothing in its parent, so dropping the fork drops every value and repeated declaration it recorded.
 - A repeated declaration is kept once, when its value is first recorded; a value recorded again calls no `repeatedIn`.
 - `isRepeated` and `hasRepeated` read the record and its parents.

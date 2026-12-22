@@ -20,7 +20,7 @@ A caller traverses a structure whose result may change what the next traversal m
 
 - At most one round buffer is open at a time, nested in the outer buffer.
 - The round buffer is committed or discarded before `retire` and before the next `beforeRound`.
-- Each round opens and closes each rollback of `records` once, in the same order.
+- Once `beforeRound` returns and the buffer opens, each rollback opens in list order. Cleanup closes them in that order provided each close returns.
 - The outer buffer is committed only after a stable round; every other exit discards it.
 
 ## Termination

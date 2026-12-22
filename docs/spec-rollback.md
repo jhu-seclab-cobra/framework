@@ -19,12 +19,12 @@ State: `actions`, a list of undo actions, and `starts`, a stack of positions in 
 
 - The positions on `starts` do not decrease from bottom to top, and none exceeds the length of `actions`.
 - `actions[starts.top ..]` holds exactly the undo actions of the innermost open round, with those of its kept inner rounds.
-- `actions` is empty whenever `starts` is empty.
+- After the outermost close returns normally, both collections are empty. A throwing undo action interrupts cleanup.
 
 ## Termination
 
-Each call performs a finite loop over `actions` and removes what it runs. An undo action that calls `record` on the same instance while `close` runs is outside the contract.
+Only closing a round can run undo actions. Each action must terminate and return normally for cleanup to finish. An undo action that calls `record` on the same instance while `close` runs is outside the contract.
 
 ## Complexity
 
-`open`, `record` and a keeping `close` take O(1) amortized time. A non-keeping `close` takes O(k) time for the k actions it undoes, plus their own cost. Closing the outermost round takes O(m) time for the m actions it discards. Storage is O(a) for the a actions recorded in open rounds.
+`open`, `record` and a keeping `close` of an inner round take O(1) amortized time. A non-keeping `close` takes O(k) time for the k actions it undoes, plus their own cost. Closing the outermost round takes O(m) time for the m actions it discards. For `a` queued actions and `d` open rounds, live state takes O(a + d) space. Each round stores a start position even when empty.

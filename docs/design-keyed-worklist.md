@@ -17,7 +17,7 @@ An open class with one member, `var work: W?`. A slot holds one unit in a queue.
 | Member | Meaning |
 |---|---|
 | `pending: MutableMap<K, W>` | The pending unit of each key. A unit is pending from its enqueue until it is taken. A caller that moves a unit out of its queue by other means updates the map itself. |
-| `enqueue(key, queue, onDuplicate, admit): Boolean` | Inline. Adds the unit `admit` returns at the end of `queue` and makes it pending under `key`. When a unit is pending under `key`, calls `onDuplicate` with it and adds nothing. Returns true only when a unit was added. |
+| `enqueue(key, queue, onDuplicate, admit): Boolean` | Inline. For a pending key, calls `onDuplicate` with the pending unit and returns false. For a new key, calls `admit` once. A null result returns false without adding a slot. Otherwise marks the unit pending, appends its slot to `queue` and returns true. |
 | `take(queue): W?` | Returns the first unit of `queue` whose slot is not retired and retires that slot. Ends the pending state of the unit under `keyOf(unit)`. |
 
 `keyOf` is read when a unit is taken. `newSlot` builds the slot of each added unit; its caller may keep the slot in a field of the unit, which lets the caller retire the slot later.

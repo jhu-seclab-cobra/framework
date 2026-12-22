@@ -22,8 +22,8 @@ A caller evaluates a root [Task](glossary/glossary-dispatch.md#task) whose callb
 
 ## Invariants
 
-- Each operand and its descendants finish before the combining step of `reduce`, so the combining step pops only the results of its own operands.
-- The result stack is empty whenever no evaluation is active; results from a failed evaluation never reach a later evaluation.
+- Each present operand must leave exactly one result. A missing operand contributes one placeholder. Under this condition the reduction pops its own operands in reverse order.
+- An evaluation that starts clears the result stack on exit. Call `pushResult` only during evaluation to keep the idle stack empty.
 - Only the active evaluation clears the stack and resets the active flag; a rejected nested `evaluate` leaves both pending work and stacked results undisturbed.
 
 ## Termination
@@ -32,4 +32,4 @@ Evaluation terminates when the underlying Task worklist drain terminates ([Task 
 
 ## Complexity
 
-Evaluation adds O(1) work per Task dispatch and per result push or pop beyond the underlying Task worklist. Each `reduce` schedules `operands.size + 1` items and allocates one list of `operands.size` results (none when empty), with no wrapper object per operand. Call depth stays O(1) regardless of operand nesting depth.
+Evaluation adds O(1) work per Task dispatch and per result push or pop beyond the underlying Task worklist. A reduction queues one item per operand and one combining step. Missing operands queue a step capturing the placeholder. Combining n operands uses O(n) time and space beyond the callback. Call depth stays O(1) regardless of operand nesting depth.
