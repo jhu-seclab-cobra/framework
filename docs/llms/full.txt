@@ -81,9 +81,21 @@ check(checkNotNull(dispatcher.dispatch(task.uid)).work(task))
 
 - **`IDispatcher<W>.dispatch(forTask: ITask.ID): W?`** — Returns registered Worker or null.
 
+- **`IDispatcher<W>.dispatch(forTask: ITask.ID, fallback: ITask.ID): W?`** — Looks up `forTask`, then `fallback` on a miss. Returns null if neither key is registered.
+
 - **`IDispatcher<W>.register(forTask: ITask.ID, toWorker: W, mode: RegisterMode = ATTACH): Unit`** — Binds Worker to Task ID per `mode`.
 
 - **`AbcDispatcher<T : ITask, R>()`** — `IDispatcher<IWorker<T, R>>` implementation. `ATTACH` runs existing then new Worker and returns the new Worker's result.
+
+- **`inline fun <T : ITask, R> IWorker<T, R>.workIn(task: T, scope: (commitIf: (R) -> Boolean, body: () -> R) -> R, noinline commitIf: (R) -> Boolean): R`** — Run the Worker inside the supplied scope.
+
+- **`inline fun <P, N, R> readOne(position: P, read: (P) -> N, finish: (N) -> R): R`** — Read one position before finishing.
+
+- **`inline fun <P, N, R> readTwo(first: P, second: P, read: (P) -> N, finish: (N, N) -> R): R`** — Read both positions in order.
+
+- **`inline fun <P, N, R> readAll(positions: Sequence<P>, read: (P) -> N, finish: (List<N>) -> R): R`** — Pass the ordered results to the finish function.
+
+- **`fun <T : ITask, R> IWorker<T, R>.continueIf(test: (R) -> Boolean, after: (R) -> R): IWorker<T, R>`** — Transform the result only when the predicate succeeds.
 
 - **`AbcWorkshop<W : IWorker<*, *>>`** — Groups licensed Workers for registration.
 
