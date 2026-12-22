@@ -21,12 +21,12 @@ Task dispatch: the units of work, the functions that perform them, the classes t
 - **Example:** A Task with key greet → a Worker that returns true when it processes that Task.
 - **Source:** `IWorker.kt` `IWorker`
 
-### OperandRead
+### `OperandRead`
 - **Definition:** The result of one query for an input: the delivered payload, or the reason the query supplied none.
 - **Example:** A query for an omitted optional input → `OperandRead.Missing`; a query that has yet to complete → `OperandRead.Pending`.
 - **Source:** `OperandRead.kt` `OperandRead`
 
-### TransferResult
+### `TransferResult`
 - **Definition:** The set of continuation kinds a completed step permits, with a flag for completion without a successor.
 - **Example:** A step that can continue or raise → the `mayRaise` result of a factory, holding the normal and the exceptional kind.
 - **Source:** `TransferResult.kt` `TransferResult`
