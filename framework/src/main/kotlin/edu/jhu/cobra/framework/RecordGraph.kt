@@ -38,7 +38,7 @@ public fun <R : Any> Collection<R>.reachableRecords(operands: (R) -> Iterable<R>
  * Otherwise the member maps of the distinct parts are merged per key in first-seen order, the sets of one key
  * adding up, and [combine] creates the result from the merged members and the distinct parts.
  *
- * One identity set for the parts and one merge per key of each distinct part.
+ * One identity set for the parts and one merged set per key, to which each distinct part adds its elements once.
  *
  * @param R The record type.
  * @param K The key type of the member maps.
@@ -55,8 +55,10 @@ public fun <R : Any, K, U> unionRecords(
     val seen = Collections.newSetFromMap(IdentityHashMap<R, Boolean>())
     val distinct = parts.map { it ?: return null }.filter(seen::add)
     distinct.singleOrNull()?.let { return it }
-    val merged = LinkedHashMap<K, Set<U>>()
-    for (part in distinct) members(part).forEach { (key, elements) -> merged[key] = merged[key].orEmpty() + elements }
+    val merged = LinkedHashMap<K, MutableSet<U>>()
+    for (part in distinct) {
+        members(part).forEach { (key, elements) -> merged.getOrPut(key) { LinkedHashSet() }.addAll(elements) }
+    }
     return combine(merged, distinct)
 }
 
