@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design.md#itask
+
 /**
  * Represents a unit of work that can be performed by a worker.
  *

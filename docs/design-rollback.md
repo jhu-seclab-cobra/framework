@@ -14,6 +14,8 @@ The public class `edu.jhu.cobra.framework.NestedRollback` in module `framework` 
 
 ### `NestedRollback`
 
+Code: `NestedRollback.kt`
+
 **Responsibility:** Undoes the changes of a round in reverse order when the round closes without keeping them, and lets the enclosing round undo the changes of a kept inner round.
 
 **State:** The list of recorded undo actions and the stack of list positions where each open round began. Both start empty. The caller serializes access to an instance.

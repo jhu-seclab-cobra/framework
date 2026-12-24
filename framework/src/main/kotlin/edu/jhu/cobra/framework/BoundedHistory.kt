@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-history.md#boundedhistorye
+
 /**
  * The edges an element was entered through, up to a depth the caller fixes. A caller implements it with
  * one type for the history that holds no edge, one for a history whose edges all fit the depth and one for

@@ -3,6 +3,8 @@ package edu.jhu.cobra.framework
 import kotlin.reflect.full.declaredMemberProperties
 import kotlin.reflect.full.primaryConstructor
 
+// Design: docs/design.md#worklicense
+
 /**
  * Meta-annotation for marking custom annotation classes as task licenses.
  *

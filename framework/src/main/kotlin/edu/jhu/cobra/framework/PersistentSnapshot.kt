@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-snapshot.md#persistentsnapshotk--any-e--any
+
 // Every path has this many internal cells and one leaf, one cell per bit of an ordinal.
 private const val ORDINAL_BITS = Int.SIZE_BITS
 

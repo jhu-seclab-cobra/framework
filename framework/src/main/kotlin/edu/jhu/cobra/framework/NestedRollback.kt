@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-rollback.md#nestedrollback
+
 /**
  * Collects undo actions in nested rounds. A round that closes without keeping runs the actions recorded
  * since it opened, newest first. A round that closes with keeping leaves its actions to the enclosing

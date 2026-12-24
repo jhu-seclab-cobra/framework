@@ -4,6 +4,8 @@ import edu.jhu.cobra.commons.graph.NodeID
 import java.util.Collections
 import java.util.IdentityHashMap
 
+// Design: docs/design-record-graph.md#recordenumeratorr--any-u-d
+
 /*
  * A record graph holds records that refer to operand records, and records may share operands. The caller
  * decides what a record, a use and a relation mean and passes the access to them as functions.

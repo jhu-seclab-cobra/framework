@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-worker-steps.md#readoneposition-read-finish-r
+
 /**
  * Reads one input at [position] with [read] and returns [finish] of the result.
  *

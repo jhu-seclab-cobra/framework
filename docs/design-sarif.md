@@ -26,6 +26,8 @@ One result of the run. `kind` is omitted from the log when `null`. `location` wi
 
 ### `sarifLog(toolName: String, results: List<SarifResult>): Map<String, Any>`
 
+Code: `SarifLog.kt`
+
 Returns a new tree that the caller owns. Calls may run concurrently on stable results. The tree has this shape; keys appear in the order shown, and a field marked optional is absent when its condition fails.
 
 | Node | Fields |

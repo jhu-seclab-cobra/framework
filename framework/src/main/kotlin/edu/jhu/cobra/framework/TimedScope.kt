@@ -3,6 +3,8 @@ package edu.jhu.cobra.framework
 import kotlin.time.Duration
 import kotlin.time.TimeSource
 
+// Design: docs/design-timed-scope.md#timedscopestart-complete-body-t
+
 /**
  * Runs [body] between a start step and a completion step and returns its result. [start] runs first, after the time
  * mark is taken. [complete] runs on every exit of [body], with the exception [body] threw (null on a return) and the

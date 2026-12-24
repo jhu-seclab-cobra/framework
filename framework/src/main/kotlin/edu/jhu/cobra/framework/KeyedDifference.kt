@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-keyed-difference.md#listtitemsmissingfromother-listt-key-t---k-listt
+
 /**
  * Lists the items of this list whose key occurs in no item of [other].
  *

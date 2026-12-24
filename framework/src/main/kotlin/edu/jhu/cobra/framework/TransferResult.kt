@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-transfer-result.md#transferresultk--any
+
 /**
  * The continuation kinds of a transfer and whether it completed without a successor.
  * Equality and hashing use [continuations] and [completesWithoutSuccessor].

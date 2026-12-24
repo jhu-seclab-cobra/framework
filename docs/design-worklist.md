@@ -8,6 +8,8 @@ The public class `edu.jhu.cobra.framework.TaskWorklist<T : ITask>` in module `fr
 
 ### `TaskWorklist<T : ITask>`
 
+Code: `TaskWorklist.kt`
+
 `TaskWorklist(runTask: TaskWorklist<T>.(T) -> Unit)` creates an empty [Task worklist](glossary/glossary-dispatch.md#task-worklist). The callback receives the current Task and uses the worklist as its receiver. The caller serializes access to each instance.
 
 The instance holds a stack of pending items, the batch queued since the last callback began and a flag indicating an active drain. Before a drain, the batch holds the initial items. [Task scheduling](spec.md) defines their execution order.

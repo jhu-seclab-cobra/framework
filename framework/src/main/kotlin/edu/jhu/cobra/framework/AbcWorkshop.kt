@@ -7,6 +7,8 @@ import kotlin.reflect.full.hasAnnotation
 import kotlin.reflect.full.isSubclassOf
 import kotlin.reflect.jvm.isAccessible
 
+// Design: docs/design.md#abcworkshopw--iworker-
+
 /**
  * Workshop for managing and exposing licensed workers.
  *

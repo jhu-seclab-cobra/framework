@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-snapshot.md#ordinalindexk--any
+
 /**
  * Registers keys to 32-bit ordinals, in registration order from 0, and counts the cells that the
  * [PersistentSnapshot]s over this index allocate and visit. One index serves every snapshot of

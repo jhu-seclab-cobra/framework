@@ -14,6 +14,8 @@
 
 ### `readOne(position, read, finish): R`
 
+Code: `WorkerSteps.kt`
+
 **Signature:** `inline fun <P, N, R> readOne(position: P, read: (P) -> N, finish: (N) -> R): R`
 
 **Responsibility:** Reads one input at `position` with `read` and returns `finish` of its result.

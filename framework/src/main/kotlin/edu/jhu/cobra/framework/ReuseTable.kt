@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-reuse.md#reusetablek-p--any-v
+
 /**
  * Keeps the first completed result per key together with the indexed inputs it was computed from, and
  * finds it again for later inputs that correspond to the earlier ones one to one. A key identifies the

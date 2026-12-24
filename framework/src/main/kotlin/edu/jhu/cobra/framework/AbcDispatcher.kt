@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design.md#abcdispatchert--itask-r
+
 /**
  * Default implementation of [IDispatcher] with ATTACH/REPLACE registration semantics.
  *

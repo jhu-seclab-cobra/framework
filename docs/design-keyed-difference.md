@@ -8,6 +8,8 @@ Module `framework` exports the public function `List<T>.itemsMissingFrom(other, 
 
 ### `List<T>.itemsMissingFrom(other: List<T>, key: (T) -> K): List<T>`
 
+Code: `KeyedDifference.kt`
+
 | Aspect | Behavior |
 |---|---|
 | Result | The items `x` of the receiver with `key(x)` equal to no `key(y)` of `other`, in the receiver's order. A new list that the caller owns. |

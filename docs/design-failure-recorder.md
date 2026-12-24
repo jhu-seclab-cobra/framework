@@ -14,6 +14,8 @@
 
 ### `FailureRecorder<F : Any>`
 
+Code: `FailureRecorder.kt`
+
 **Responsibility:** Keeps the failures of the units of one run, or rethrows a unit's exception unchanged. It accepts concurrent calls.
 
 **Constructor:** `FailureRecorder(shouldFailFast: Boolean, recorded: (F) -> Unit = {}, trackPropagation: Boolean = false)`

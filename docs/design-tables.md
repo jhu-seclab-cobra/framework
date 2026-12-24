@@ -12,6 +12,8 @@ The public classes `DependencyEntry` and `DependencyTables<K>` and the interface
 
 ### `DependencyEntry`
 
+Code: `DependencyEntry.kt`
+
 **Responsibility:** One value of the tables: what one key reached so far, which only grows.
 
 **State:**
@@ -26,6 +28,8 @@ The public classes `DependencyEntry` and `DependencyTables<K>` and the interface
 | `passOn()` | Protected, open. Runs after a growth is stamped, so the entry passes on what the last `update` added. The default does nothing. |
 
 ### `DependencyTables<K : Any>`
+
+Code: `DependencyTables.kt`
 
 `DependencyTables(nestingLimit: Int, observer: TableObserver? = null)`; `nestingLimit` is at least 1, otherwise `IllegalArgumentException`. The class is open. The caller serializes access to each instance.
 

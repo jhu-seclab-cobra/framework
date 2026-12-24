@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design.md#iworkert--itask-r
+
 /**
  * Worker capable of performing a task and returning a result.
  *

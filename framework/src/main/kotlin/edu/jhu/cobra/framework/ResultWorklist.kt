@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-result-worklist.md#resultworklistt--itask-v
+
 /**
  * Pairs a [TaskWorklist] with a stack of operand results so a caller can evaluate a root Task to one
  * result and reduce operand Tasks without growing the call stack. The caller serializes access.

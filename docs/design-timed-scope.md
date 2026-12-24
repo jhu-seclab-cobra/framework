@@ -14,6 +14,8 @@
 
 ### `timedScope(start, complete, body): T`
 
+Code: `TimedScope.kt`
+
 **Signature:** `inline fun <T> timedScope(start: () -> Unit, complete: (thrown: Throwable?, elapsed: Duration) -> Unit, body: () -> T): T`
 
 **Responsibility:** Runs `body` between a start step and a completion step, and tells the completion step how the body ended and how long it ran.

@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-keyed-worklist.md#keyedworklistk--any-w--any-s--workslotwkeyof-w---k-newslot-w---s
+
 /**
  * Pending units of work under keys, in FIFO queues of [WorkSlot]s. At most one unit is pending under a key: a
  * second arrival under the key is coalesced into the first and adds no unit. A unit stays pending from its

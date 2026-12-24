@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-selection.md#selectedtargetsn--any
+
 /**
  * Maps each source to the targets selected from it, and marks a source as partial while only some of its
  * alternative targets are selected. The caller decides which target an edge selects and which edges have

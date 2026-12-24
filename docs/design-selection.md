@@ -14,6 +14,8 @@ The public class `edu.jhu.cobra.framework.SelectedTargets` in module `framework`
 
 ### `SelectedTargets<N : Any>`
 
+Code: `SelectedTargets.kt`
+
 **Responsibility:** Keeps the selected targets per source in selection order, tracks the partial sources, and copies the selection into a caller's map with undo.
 
 **State:** A map from source to its selected targets and the set of partial sources. Both start empty. The caller serializes access to an instance.

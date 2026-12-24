@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-operand-read.md#class--type-specifications
+
 /** The result of one operand query with payload type [T]. */
 public sealed interface OperandRead<out T> {
     /** A delivered [value], which may be null when [T] permits it. */

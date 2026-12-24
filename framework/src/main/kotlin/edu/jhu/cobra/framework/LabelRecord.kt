@@ -2,6 +2,8 @@ package edu.jhu.cobra.framework
 
 import edu.jhu.cobra.commons.graph.poset.Label
 
+// Design: docs/design-label-record.md#labelrecordv--any-d--any
+
 /**
  * Records a value once per label, with a check for repeated declarations among the values it records.
  * A [fork] reads this record and keeps every later record to itself, so a caller can drop what it recorded

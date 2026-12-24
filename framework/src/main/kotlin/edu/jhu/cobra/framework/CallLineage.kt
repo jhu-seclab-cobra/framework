@@ -3,6 +3,8 @@ package edu.jhu.cobra.framework
 import edu.jhu.cobra.commons.graph.poset.IPoset
 import edu.jhu.cobra.commons.graph.poset.Label
 
+// Design: docs/design-label-record.md#label-functions-of-calllineagekt
+
 /*
  * A label in a poset names its parents by key. A call label has a parent under [callerKey]; a label that
  * derives from another label of the same call has a parent under [forkKey]. The caller supplies both keys.

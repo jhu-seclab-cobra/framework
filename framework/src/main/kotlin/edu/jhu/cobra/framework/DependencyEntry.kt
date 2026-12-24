@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-tables.md#dependencyentry
+
 /**
  * One entry of a [DependencyTables]: what one key reached so far, which only grows, and the entries its last
  * evaluation read, each with the clock value of its first read there. An entry is stale when an entry it read grew

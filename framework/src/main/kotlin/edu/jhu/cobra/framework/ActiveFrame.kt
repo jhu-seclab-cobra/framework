@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-active-frames.md#activeframef-k
+
 /**
  * One open evaluation of a depth-first search that numbers its evaluations in the order they open. A frame has an
  * [index] and a [lowlink], and records the frames that read it in [readers] and, per output key, in [outputReaders].

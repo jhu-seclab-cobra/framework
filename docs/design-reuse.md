@@ -14,6 +14,8 @@ The public class `edu.jhu.cobra.framework.ReuseTable` in module `framework` keep
 
 ### `ReuseTable<K, P : Any, V>`
 
+Code: `ReuseTable.kt`
+
 **Responsibility:** Stores the first result per key with its indexed inputs, finds it for corresponding inputs, and removes insertions through the rollback.
 
 **State:** A map from key to the stored inputs (`Map<Int, P>`, keyed by input index) and the stored result. It starts empty. The caller serializes access to an instance.

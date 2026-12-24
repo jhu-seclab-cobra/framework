@@ -8,6 +8,8 @@ The public interface `edu.jhu.cobra.framework.BoundedHistory<E>` and the extensi
 
 ### `BoundedHistory<E>`
 
+Code: `BoundedHistory.kt`
+
 | Member | Meaning |
 |---|---|
 | `edges: List<E>` | The edges in the order they were entered. A history built by `enter` holds at most `depth` edges. |

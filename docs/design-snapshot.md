@@ -8,6 +8,8 @@ The public classes `edu.jhu.cobra.framework.OrdinalIndex<K : Any>` and `edu.jhu.
 
 ### `OrdinalIndex<K : Any>`
 
+Code: `OrdinalIndex.kt`
+
 `OrdinalIndex(onFirstRegistration: (K) -> Unit = {})` creates an empty index. The caller serializes access. One index serves every snapshot of one family, and the snapshots of that family share its ordinals and its counters. The callback runs once per key, at the key's first registration and before the key receives its ordinal; a caller fills tables that depend on the key alone there.
 
 | Member | Behavior | Output |
@@ -19,6 +21,8 @@ The public classes `edu.jhu.cobra.framework.OrdinalIndex<K : Any>` and `edu.jhu.
 | `visitedCells` | The number of cell visits made by lookups, replacements and changed-key traversals. | `Long` |
 
 ### `PersistentSnapshot<K : Any, E : Any>`
+
+Code: `PersistentSnapshot.kt`
 
 `PersistentSnapshot.empty(index: OrdinalIndex<K>, sameEntry: (E, E) -> Boolean)` returns a snapshot without entries over `index`. `sameEntry` decides whether two entries of one key are equal. Every snapshot of one index uses the same function, and the library does not check this. Every change returns a new snapshot over the same index, with the same `sameEntry`.
 

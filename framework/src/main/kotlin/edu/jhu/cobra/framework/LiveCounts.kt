@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-live-counts.md#livecountss--any-o--any
+
 /**
  * Live counts of units of work per scope, and the owners whose scope count changed. A change marks the owner of its
  * scope as affected; [innermostReady] then picks the owner to complete. A scope whose count is zero and that has no

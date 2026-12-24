@@ -14,6 +14,8 @@
 
 ### `IWorker<T, R>.workIn(task, scope, commitIf): R`
 
+Code: `WorkerScope.kt`
+
 **Signature:** `inline fun <T : ITask, R> IWorker<T, R>.workIn(task: T, scope: (commitIf: (R) -> Boolean, body: () -> R) -> R, noinline commitIf: (R) -> Boolean): R`
 
 **Responsibility:** Runs `work(task)` inside `scope`, forwarding `commitIf` unchanged, and returns the result of `scope`.

@@ -3,6 +3,8 @@ package edu.jhu.cobra.framework
 import edu.jhu.cobra.commons.graph.poset.IPoset
 import edu.jhu.cobra.commons.graph.poset.Label
 
+// Design: docs/design-active-entries.md#activeentriesk--any-e--any
+
 /**
  * The entries whose traversal is running, one per label of a poset, each with the key it was entered under.
  * An entry is active from [enter] until its traversal returns or throws. A lookup walks the call ancestors of a

@@ -10,6 +10,8 @@ The class holds no domain type: the site, the label and the result are parameter
 
 ### `OccurrenceMemo<S : Any, L : Any, R : Any>`
 
+Code: `OccurrenceMemo.kt`
+
 `OccurrenceMemo()` creates an empty memo. The caller serializes access to each instance. Sites, labels and results need value equality and a stable hash code.
 
 | Method | Input and behavior | Output |

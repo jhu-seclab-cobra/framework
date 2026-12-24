@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-postorder.md#postorderworklistroot-children-visit-taskworklistt
+
 /**
  * Builds a fresh [TaskWorklist] for a post-order walk over [T] and queues [root] without draining.
  *

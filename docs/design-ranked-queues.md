@@ -10,6 +10,8 @@ The class holds no domain type: the item type and the key type are parameters, a
 
 ### `RankedQueues<T : Any, K : Any>`
 
+Code: `RankedQueues.kt`
+
 `RankedQueues(keyOf: (T) -> K)` creates an empty instance. `keyOf` gives the key of an item; it returns the same key for an item while the item is pending. The caller serializes access to each instance. Items need value equality and a stable hash code.
 
 | Member | Input and behavior | Output |

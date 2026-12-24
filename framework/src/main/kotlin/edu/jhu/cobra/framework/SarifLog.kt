@@ -4,6 +4,8 @@ import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.nio.file.Path
 
+// Design: docs/design-sarif.md#sariflogtoolname-string-results-listsarifresult-mapstring-any
+
 private const val SARIF_VERSION: String = "2.1.0"
 
 /**

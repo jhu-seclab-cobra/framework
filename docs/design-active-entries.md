@@ -14,6 +14,8 @@ The public class `edu.jhu.cobra.framework.ActiveEntries` in module `framework` k
 
 ### `ActiveEntries<K : Any, E : Any>`
 
+Code: `ActiveEntries.kt`
+
 **Responsibility:** Holds the active entry of each label with its key, removes the entry when its traversal ends, and finds the nearest active entry with an equal key along a lineage.
 
 **State:** A map from label to the entry and its key. It starts empty. The caller serializes access to an instance.

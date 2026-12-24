@@ -14,7 +14,7 @@
 
 ### `ITask`
 
-**Responsibility:** Represents a Task whose dispatch key selects a registered Worker.
+**Responsibility:** Represents a Task whose dispatch key selects a registered Worker. Code: `ITask.kt`
 
 **State:**
 - `uid: ITask.ID` -- Dispatch key shared by Task instances selecting the same registration.
@@ -33,7 +33,7 @@
 
 ### `IWorker<T : ITask, R>`
 
-**Responsibility:** Processes a Task and returns a result. Synchronous; concurrency is managed by the caller, not the framework.
+**Responsibility:** Processes a Task and returns a result. Synchronous; concurrency is managed by the caller, not the framework. Code: `IWorker.kt`
 
 **State:** None defined by the interface. Implementations may capture state via closure.
 
@@ -47,7 +47,7 @@
 
 ### `IDispatcher<W : IWorker<*, *>>`
 
-**Responsibility:** Registry mapping Task IDs to Workers.
+**Responsibility:** Registry mapping Task IDs to Workers. Code: `IDispatcher.kt`
 
 **State:** None defined by the interface.
 
@@ -67,7 +67,7 @@
 
 ### `AbcDispatcher<T : ITask, R>`
 
-**Responsibility:** Default `IDispatcher` implementation: map-backed registry with ATTACH/REPLACE semantics. Implements `IDispatcher<IWorker<T, R>>` -- fixing the Worker type to the `IWorker` interface makes ATTACH chaining fully typed. `open` for subclassing.
+**Responsibility:** Default `IDispatcher` implementation: map-backed registry with ATTACH/REPLACE semantics. Implements `IDispatcher<IWorker<T, R>>` -- fixing the Worker type to the `IWorker` interface makes ATTACH chaining fully typed. `open` for subclassing. Code: `AbcDispatcher.kt`
 
 **State:**
 - `workers: MutableMap<ITask.ID, IWorker<T, R>>` (private) -- Registry.
@@ -83,7 +83,7 @@ Workshop-driven registration goes through `AbcWorkshop.registerTo(dispatcher)`; 
 
 ### `AbcWorkshop<W : IWorker<*, *>>`
 
-**Responsibility:** Groups related Workers. Discovers licensed ones via reflection.
+**Responsibility:** Groups related Workers. Discovers licensed ones via reflection. Code: `AbcWorkshop.kt`
 
 **State:** Subclass-defined Worker properties.
 
@@ -109,7 +109,7 @@ Mode extraction (`registerTo`):
 
 ### `WorkLicense`
 
-**Responsibility:** Meta-annotation marking custom annotation classes as license carriers.
+**Responsibility:** Meta-annotation marking custom annotation classes as license carriers. Code: `WorkLicense.kt`
 
 **Target:** `AnnotationTarget.ANNOTATION_CLASS` only.
 

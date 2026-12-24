@@ -10,6 +10,8 @@ The class holds no domain type: the element type is a parameter. Two stacks are 
 
 ### `ImmutableStack<E>`
 
+Code: `ImmutableStack.kt`
+
 The class has no public constructor; `ImmutableStack.empty<E>()` gives the stack with no element.
 
 | Member | Input and behavior | Output |

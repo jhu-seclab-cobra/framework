@@ -2,6 +2,8 @@ package edu.jhu.cobra.framework
 
 import java.util.TreeMap
 
+// Design: docs/design-active-frames.md#activeframesf-k
+
 /**
  * The stack of open evaluations of a depth-first search, registered under their indices. A frame read by another
  * frame lowers the reader's lowlink and records the reader; the frames at or above the index of a root form its

@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design.md#idispatcherw--iworker-
+
 /**
  * Registration mode for worker dispatch.
  */

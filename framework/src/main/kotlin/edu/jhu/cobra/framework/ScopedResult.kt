@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-scoped-result.md#scopedresultk-r
+
 /**
  * One result that is visible to a lookup only while one synchronous step runs. [deliver] makes a key and its result
  * visible while its step runs and restores the previously visible pair when the step returns or throws. [at] answers

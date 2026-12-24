@@ -3,6 +3,8 @@ package edu.jhu.cobra.framework
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.coroutines.cancellation.CancellationException
 
+// Design: docs/design-failure-recorder.md#failurerecorderf--any
+
 /**
  * Keeps the failures of the units of one run. With [shouldFailFast], and for a cancellation or an interruption in
  * either setting, [record] rethrows the unit's exception; otherwise it keeps the failure and reports it to [recorded]

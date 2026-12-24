@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-occurrence-memo.md#occurrencememos--any-l--any-r--any
+
 /**
  * Keeps, for each occurrence (a site and a label), the first result recorded for it, and declines to give a
  * result for an occurrence whose results disagree or that was visited again. The caller decides when a result

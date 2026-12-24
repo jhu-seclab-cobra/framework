@@ -2,6 +2,8 @@ package edu.jhu.cobra.framework
 
 import edu.jhu.cobra.commons.graph.algorithm.tarjanScc
 
+// Design: docs/design-tables.md#dependencytablesk--any
+
 /**
  * Receives the events of a [DependencyTables]; each method does nothing until overridden. The tables call it on the
  * thread that runs the event.

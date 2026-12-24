@@ -8,6 +8,8 @@ The public class `edu.jhu.cobra.framework.LabelRecord<V, D>`, the function `repe
 
 ### `LabelRecord<V : Any, D : Any>`
 
+Code: `LabelRecord.kt`
+
 `LabelRecord()` creates an empty record. The caller serializes access to each instance.
 
 | Member | Behavior | Output |
@@ -20,6 +22,8 @@ The public class `edu.jhu.cobra.framework.LabelRecord<V, D>`, the function `repe
 | `hasRepeated` | True when this record or a parent holds a repeated declaration. | `Boolean` |
 
 ### Label functions of `CallLineage.kt`
+
+Code: `CallLineage.kt`
 
 Each function takes the poset as a context parameter and the parent keys as arguments, since a poset names its parents by key.
 

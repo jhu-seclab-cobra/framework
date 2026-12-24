@@ -10,6 +10,8 @@
 
 ### `TransferResult<K : Any>`
 
+Code: `TransferResult.kt`
+
 A result exposes the read-only set `continuations: Set<K>` and the flag `completesWithoutSuccessor: Boolean`. The constructor is private. Kinds must have stable equality and hash codes.
 
 `equals` and `hashCode` use both properties. `toString()` returns `APPLIED`, `BOTTOM` or `NO_CONTINUATION` for the corresponding fixed result. Other results print `completed` followed immediately by the set in iteration order.

@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-worklist.md#taskworklistt--itask
+
 /**
  * Runs Tasks and steps synchronously without growing the call stack with the number of descendants.
  * Each callback's items run in the order queued, ahead of older pending items. A child and its

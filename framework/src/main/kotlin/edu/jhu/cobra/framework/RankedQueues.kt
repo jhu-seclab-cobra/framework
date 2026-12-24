@@ -2,6 +2,8 @@ package edu.jhu.cobra.framework
 
 import java.util.PriorityQueue
 
+// Design: docs/design-ranked-queues.md#rankedqueuest--any-k--any
+
 /**
  * One first-in-first-out queue of distinct items per key, with one choice across the nonempty queues: the queue
  * whose key has the smallest rank comes first, and equal ranks go by the admission order of the queues.

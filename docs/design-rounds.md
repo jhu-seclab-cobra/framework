@@ -14,6 +14,8 @@
 
 ### `InterpretationStorage.runRounds(references, records, beforeRound, traverse, grow, retire): T`
 
+Code: `Rounds.kt`
+
 **Responsibility:** Repeats one traversal on a storage until its result is stable, keeping every round's writes in one outer buffer that publishes only when the run succeeds.
 
 | Parameter | Meaning |

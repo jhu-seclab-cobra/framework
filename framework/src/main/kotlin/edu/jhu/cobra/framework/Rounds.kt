@@ -4,6 +4,8 @@ import edu.jhu.cobra.commons.graph.storage.InterpretationStorage
 import edu.jhu.cobra.commons.graph.storage.ReferenceEnumeration
 import edu.jhu.cobra.commons.graph.storage.WriteBuffer
 
+// Design: docs/design-rounds.md#interpretationstoragerunroundsreferences-records-beforeround-traverse-grow-retire-t
+
 /**
  * Runs [traverse] in rounds on this storage until a round leaves [grow] false, and returns the result of that
  * last round. All rounds write into one outer buffer, which commits after the last round and is discarded when an

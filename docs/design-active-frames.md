@@ -14,11 +14,15 @@ The public classes `edu.jhu.cobra.framework.ActiveFrame` and `edu.jhu.cobra.fram
 
 ### `ActiveFrame<F, K>`
 
+Code: `ActiveFrame.kt`
+
 **Responsibility:** Holds the index, the lowlink and the readers of one open evaluation.
 
 **State:** `index`, fixed at construction. `lowlink`, equal to `index` at the start. `readers`, an insertion-ordered set of the frames that read this frame as a whole. `outputReaders`, a map from an output key to an insertion-ordered set of the frames that read that output. Both start empty. The class does not override `equals` or `hashCode`, so frames compare by identity.
 
 ### `ActiveFrames<F, K>`
+
+Code: `ActiveFrames.kt`
 
 **Responsibility:** Registers the open frames under their indices, finds the group and the root of a frame, records reads and closes a group.
 

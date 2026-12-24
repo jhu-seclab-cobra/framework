@@ -14,6 +14,8 @@
 
 ### `postorderWorklist(root, children, visit): TaskWorklist<T>`
 
+Code: `PostorderWorklist.kt`
+
 **Signature:** `inline fun <T : ITask> postorderWorklist(root: T, crossinline children: (T) -> Sequence<T>, crossinline visit: (T) -> Unit): TaskWorklist<T>`
 
 **Responsibility:** Creates an undrained `TaskWorklist<T>` seeded with `root` whose callback queues each Task's `children` in sequence order before resuming the Task to run `visit`.

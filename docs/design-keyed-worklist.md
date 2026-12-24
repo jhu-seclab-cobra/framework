@@ -10,9 +10,13 @@ The caller supplies the key type, the unit type, the slot type, the admission de
 
 ### `WorkSlot<W : Any>(work: W?)`
 
+Code: `WorkSlot.kt`
+
 An open class with one member, `var work: W?`. A slot holds one unit in a queue. Setting `work` to null retires the slot. A caller extends it to name its slot type.
 
 ### `KeyedWorklist<K : Any, W : Any, S : WorkSlot<W>>(keyOf: (W) -> K, newSlot: (W) -> S)`
+
+Code: `KeyedWorklist.kt`
 
 | Member | Meaning |
 |---|---|

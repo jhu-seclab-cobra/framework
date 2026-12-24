@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-immutable-stack.md#immutablestacke
+
 /**
  * A stack whose operations return a new stack and leave the receiver unchanged. Two stacks are equal when they
  * hold equal elements in the same order. Each [push] and [pop] copies the elements.

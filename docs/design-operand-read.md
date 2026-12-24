@@ -8,6 +8,8 @@
 
 ## Class / Type Specifications
 
+Code: `OperandRead.kt`
+
 | Case | State and meaning |
 |---|---|
 | `OperandRead.Value<T>(value: T)` | Holds one delivered payload, including null when the type permits it. |

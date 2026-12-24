@@ -14,6 +14,8 @@
 
 ### `ScopedResult<K, R>`
 
+Code: `ScopedResult.kt`
+
 **Responsibility:** Makes one result visible to a lookup only while one synchronous step runs, and restores the previously visible pair when the step ends.
 
 **State:** The visible key and result, and whether a pair is visible. Nested steps keep the outer pair on the call stack of `deliver`.

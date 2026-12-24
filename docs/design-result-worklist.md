@@ -8,6 +8,8 @@ The public class `edu.jhu.cobra.framework.ResultWorklist<T : ITask, V>` in modul
 
 ### `ResultWorklist<T : ITask, V>`
 
+Code: `ResultWorklist.kt`
+
 `ResultWorklist(runTask: ResultWorklist<T, V>.(T) -> Unit)` creates an empty result worklist. The callback receives each pushed Task with the result worklist as its receiver. The caller serializes access to each instance.
 
 The instance composes a `TaskWorklist<T>`, holds a mutable stack of `V` results and tracks whether an evaluation is active.

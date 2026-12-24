@@ -1,5 +1,7 @@
 package edu.jhu.cobra.framework
 
+// Design: docs/design-worker-scope.md#iworkert-rworkintask-scope-commitif-r
+
 /**
  * Runs this [Worker][IWorker] on [task] inside [scope], passing [commitIf] and the worker body `work(task)` to
  * [scope], and returns the result of [scope].

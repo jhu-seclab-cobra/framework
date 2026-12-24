@@ -10,9 +10,13 @@ The caller supplies the scope key, the owner type, the chain of enclosing labels
 
 ### `LiveCount<O : Any>`
 
+Code: `LiveCount.kt`
+
 An open class with `var count: Int` (never negative) and `var owner: O?`. A caller extends it to name its count type.
 
 ### `LiveCounts<S : Any, O : Any>`
+
+Code: `LiveCounts.kt`
 
 | Member | Meaning |
 |---|---|
