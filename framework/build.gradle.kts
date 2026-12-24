@@ -57,6 +57,11 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(minJava)
 }
 
+tasks.test {
+    // `DesignLinkTest` reads the pages, so a change of pages alone reruns the task.
+    inputs.dir("../docs").withPropertyName("designPages").withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 ktlint {
     version.set(libs.versions.ktlintEngine.get())
     verbose.set(true)
