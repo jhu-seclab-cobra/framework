@@ -6,8 +6,8 @@ package edu.jhu.cobra.framework
  * Runs this [Worker][IWorker] on [task] inside [scope], passing [commitIf] and the worker body `work(task)` to
  * [scope], and returns the result of [scope].
  *
- * Calls [scope] once, calls `work(task)` once only from the body passed to [scope], and never calls [commitIf]
- * directly. Any exception thrown by [scope] or `work(task)` propagates unchanged.
+ * Calls [scope] once, calls `work(task)` only from the body passed to [scope], once per call of that body, and
+ * never calls [commitIf] directly. Any exception thrown by [scope] or `work(task)` propagates unchanged.
  *
  * @param T The [Task][ITask] type.
  * @param R The result type.

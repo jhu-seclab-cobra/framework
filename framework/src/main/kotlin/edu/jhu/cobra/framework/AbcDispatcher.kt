@@ -5,8 +5,7 @@ package edu.jhu.cobra.framework
 /**
  * Default implementation of [IDispatcher] with ATTACH/REPLACE registration semantics.
  *
- * Manages a map of task ID to worker. Supports chaining multiple workers for the same
- * task ID via [RegisterMode.ATTACH] (default) — workers execute in registration order.
+ * Workers attached to one task ID via [RegisterMode.ATTACH] (default) execute in registration order.
  *
  * @param T The type of task handled by this dispatcher's workers.
  * @param R The type of result produced by this dispatcher's workers.
@@ -29,7 +28,6 @@ public open class AbcDispatcher<T : ITask, R> : IDispatcher<IWorker<T, R>> {
         workers[forTask] = if (existing == null) toWorker else chain(existing, toWorker)
     }
 
-    // Runs the existing worker, then the new one, returning the new one's result.
     private fun chain(
         existing: IWorker<T, R>,
         toWorker: IWorker<T, R>,

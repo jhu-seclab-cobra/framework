@@ -3,15 +3,15 @@ package edu.jhu.cobra.framework
 // Design: docs/design.md#itask
 
 /**
- * Represents a unit of work that can be performed by a worker.
+ * A unit of work that a worker performs.
  *
- * Each task has a unique identifier ([uid]) for dispatching and mapping to workers.
+ * The dispatch key [uid] selects the registered worker; tasks can share one key.
  */
 public interface ITask {
     /**
-     * Unique identifier for a task, consisting of a license and associated properties.
+     * Dispatch key: a license name and a set of properties.
      *
-     * @property license The license identifier — the fully qualified name of the license class.
+     * @property license The license name; [WorkLicense.getTaskID] takes it from the license class's `Class.name`.
      * @property props The set of properties describing the task.
      */
     public data class ID(
@@ -19,8 +19,6 @@ public interface ITask {
         val props: Set<String>,
     )
 
-    /**
-     * Unique identifier for the task instance.
-     */
+    /** The dispatch key of the task; several tasks can share it. */
     public val uid: ID
 }

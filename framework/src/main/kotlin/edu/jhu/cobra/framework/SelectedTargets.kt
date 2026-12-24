@@ -3,9 +3,10 @@ package edu.jhu.cobra.framework
 // Design: docs/design-selection.md#selectedtargetsn--any
 
 /**
- * Maps each source to the targets selected from it, and marks a source as partial while only some of its
- * alternative targets are selected. The caller decides which target an edge selects and which edges have
- * alternatives. The caller serializes access.
+ * Maps each source to the targets selected from it. A source becomes partial when its first target is selected
+ * and [select]'s alternative test returns true, and stops being partial when a later call with a test selects a
+ * second target. The caller decides which target an edge selects and which edges have alternatives. The caller
+ * serializes access.
  *
  * @param N The endpoint type; endpoints are compared by equality.
  */

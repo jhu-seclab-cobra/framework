@@ -20,7 +20,8 @@ public interface BoundedHistory<E> {
 /**
  * Extends this history by [edge] at [depth]. While every entered edge fits [depth], the result is
  * `whole(edges + edge)`. Once this history is truncated, or the entered edges exceed [depth], the result is
- * `truncated` of the last [depth] entered edges. One new list is built per call, of at most `depth + 1` edges.
+ * `truncated` of the last [depth] entered edges. One call copies the input edges once, and a truncated result
+ * copies at most [depth] edges again.
  *
  * @param edge The edge the new history is entered through.
  * @param depth The most edges a history keeps.

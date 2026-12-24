@@ -14,9 +14,7 @@ public enum class RegisterMode {
 }
 
 /**
- * Dispatcher for mapping tasks to workers and allocating them dynamically.
- *
- * Manages registration and lookup of workers ([IWorker]) by task identifier ([ITask.ID]).
+ * Registry that maps task IDs ([ITask.ID]) to workers ([IWorker]).
  *
  * @param W The type of worker managed by this dispatcher; must extend [IWorker].
  */
