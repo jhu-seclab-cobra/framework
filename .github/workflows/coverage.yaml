@@ -2,39 +2,65 @@ name: Code Coverage
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   coverage:
     runs-on: ubuntu-latest
+    env:
+      HAS_CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN != '' }}
 
     steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - uses: actions/checkout@v7
 
-      - name: Initialize commons-value submodule (skipped by update=none in .gitmodules)
+      # The published graph 0.1.0 lacks the poset package. The newer graph also needs a newer commons-value.
+      - uses: actions/checkout@v7
+        with:
+          repository: jhu-seclab-cobra/commons-graph
+          ref: dfb9765d278674c4c2586647c8cd3bd90e7c52eb
+          path: .ci/commons-graph
+      - uses: actions/checkout@v7
+        with:
+          repository: jhu-seclab-cobra/commons-value
+          ref: 176df6c8d0a741e7e9f7b6aa7d1160c9dcd4390c
+          path: .ci/commons-value
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Use the checked-out libraries in this Gradle build
         run: |
-          git -C extern/commons-graph config submodule.extern/commons-value.update checkout
-          rm -rf extern/commons-graph/extern/commons-value
-          git -C extern/commons-graph submodule update --init extern/commons-value
-
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: 21
-
-      - name: Grant permission
-        run: chmod +x ./gradlew
+          cat > .ci/coverage.init.gradle.kts <<'EOF'
+          settingsEvaluated {
+              if (gradle.parent != null) return@settingsEvaluated
+              includeBuild(".ci/commons-graph") {
+                  dependencySubstitution {
+                      substitute(module("com.github.jhu-seclab-cobra.commons-graph:graph"))
+                          .using(project(":jhu-seclab-cobra-commons-graph"))
+                  }
+              }
+              includeBuild(".ci/commons-value") {
+                  dependencySubstitution {
+                      substitute(module("com.github.jhu-seclab-cobra:commons-value"))
+                          .using(project(":jhu-seclab-cobra-commons-value"))
+                  }
+              }
+          }
+          EOF
 
       - name: Run tests and generate coverage reports
-        run: ./gradlew :jhu-seclab-cobra-framework:test :jhu-seclab-cobra-framework:koverXmlReport
+        run: ./gradlew --init-script .ci/coverage.init.gradle.kts test koverXmlReport
 
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v4
+      - name: Upload coverage to Codecov
+        if: env.HAS_CODECOV_TOKEN == 'true'
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          slug: jhu-seclab-cobra/framework
-          files: ./framework/build/reports/kover/report.xml
+          files: framework/build/reports/kover/report.xml
+          disable_search: true
