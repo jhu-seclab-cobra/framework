@@ -11,6 +11,7 @@
 | [design-label-record.md](design-label-record.md) | Label record and call label lineage |
 | [design-snapshot.md](design-snapshot.md) | Ordinal index and persistent snapshot API and caller example |
 | [design-tables.md](design-tables.md) | Dependency tables: entry, tables, observer, caller example |
+| [design-nested-evaluation.md](design-nested-evaluation.md) | evaluateNested: bounded evaluations per call stack and the hand-off to a new one |
 | [design-sarif.md](design-sarif.md) | SARIF log builder: result, step and location types and the tree layout |
 | [design-keyed-difference.md](design-keyed-difference.md) | itemsMissingFrom: the items of one list whose key another list lacks |
 | [design-rollback.md](design-rollback.md) | Nested rollback API and caller example |
@@ -35,6 +36,7 @@
 | [spec.md](spec.md) | Execution order and cleanup of pending Tasks and steps |
 | [spec-snapshot.md](spec-snapshot.md) | Lookup, change and changed-key traversal steps, invariants and cost |
 | [spec-tables.md](spec-tables.md) | Table evaluation order, invariants, termination |
+| [spec-nested-evaluation.md](spec-nested-evaluation.md) | Count per call stack, hand-off steps, invariants and cost |
 | [spec-rollback.md](spec-rollback.md) | Nested rollback rounds and undo order |
 | [spec-reuse.md](spec-reuse.md) | Reuse correspondence between recorded and current inputs |
 | [spec-selection.md](spec-selection.md) | Partial selection steps and invariants |

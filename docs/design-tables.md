@@ -5,7 +5,7 @@
 The public classes `DependencyEntry` and `DependencyTables<K>` and the interface `TableObserver` in package `edu.jhu.cobra.framework`, module `framework`, evaluate entries that read each other until no entry is out of date. The caller defines the entry content, the key type and the nesting limit; the library knows no domain type. [Table evaluation](spec-tables.md) defines the order of evaluations.
 
 - **Roles:** `DependencyEntry` is a value that only grows and records what its last evaluation read. `DependencyTables` registers entries by key, evaluates them on a first read, and re-evaluates the stale ones. `TableObserver` receives the events a caller counts.
-- **Dependency:** `tarjanScc` of commons-graph groups the dependences into strongly connected components; framework re-exports that API.
+- **Dependency:** `tarjanScc` of commons-graph groups the dependences into strongly connected components; framework re-exports that API. [`evaluateNested`](design-nested-evaluation.md) bounds the evaluations on one call stack.
 - **Visibility:** All types public (`explicitApi()`).
 
 ## Class / Type Specifications
@@ -51,7 +51,7 @@ Each method does nothing until overridden. `onRead()` runs at each `read`. `onRe
 
 ## Exception / Error Types
 
-A failure of `update`, a `StackOverflowError` or an `OutOfMemoryError` included, leaves `refresh` as it was thrown, also from a new call stack. An interruption of the waiting thread reaches the new thread, and an interruption of the new thread sets the interrupt flag of the waiting thread.
+A failure of `update` leaves `refresh` as it was thrown, also from a new call stack ([`evaluateNested`](design-nested-evaluation.md#evaluatenestednestinglimit-evaluation-t)).
 
 ## Caller Examples
 

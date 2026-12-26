@@ -29,16 +29,14 @@ public interface TableObserver {
  * the entry, until no entry is stale: a loop closes within its component, and an entry that read no grown entry is
  * not evaluated again.
  *
- * The evaluations nest on the call stack, one per entry a path of reads goes through. An evaluation that starts while
- * [nestingLimit] evaluations run on its call stack, those of every [DependencyTables] on that stack counted, runs on
- * a new daemon thread's call stack while the evaluation that started it waits, so the evaluations and the answers are
- * those of a stack with no limit. An interruption of either thread reaches the other, and a failure of the
- * evaluation, a `StackOverflowError` or an `OutOfMemoryError` included, is thrown again in the waiting thread.
+ * The evaluations nest on the call stack, one per entry a path of reads goes through, and each runs through
+ * [evaluateNested], so the evaluations and the answers are those of a call stack with no limit.
  *
  * One instance is used by one thread at a time: the caller serializes access.
  *
  * @param K The key type of the tables.
- * @param nestingLimit The most evaluations that run nested on one call stack; at least 1.
+ * @param nestingLimit The most evaluations that run nested on one call stack, those of every caller of
+ *   [evaluateNested] counted; at least 1.
  * @param observer Receives the events of the tables, or null.
  */
 public open class DependencyTables<K : Any>(
@@ -46,7 +44,9 @@ public open class DependencyTables<K : Any>(
     private val observer: TableObserver? = null,
 ) {
     private val tables = ArrayList<Map<out K, DependencyEntry>>()
-    private val running = ArrayDeque<DependencyEntry>()
+
+    // The entry whose update runs, the innermost one when updates nest.
+    private var running: DependencyEntry? = null
 
     // Advances at each read and each growth, so a growth after a read has the later value.
     private var clock = 0L
@@ -72,7 +72,7 @@ public open class DependencyTables<K : Any>(
     public fun <E : DependencyEntry> read(entry: E): E {
         observer?.onRead()
         if (entry.evaluations == 0) refresh(entry)
-        running.lastOrNull()?.reads(entry, clock++)
+        running?.reads(entry, clock++)
         return entry
     }
 
@@ -85,22 +85,16 @@ public open class DependencyTables<K : Any>(
      * Evaluates [entry] now, the first time or again after it became stale; at the nesting limit of the current call
      * stack it runs on a new call stack.
      */
-    public fun refresh(entry: DependencyEntry) {
-        val nested = nestedEvaluations.get()
-        if (nested.count >= nestingLimit) {
-            onNewStack("dependency tables stack") { refresh(entry) }
-            return
-        }
+    public fun refresh(entry: DependencyEntry): Unit = evaluateNested(nestingLimit) {
         observer?.onRefresh()
         entry.begin()
-        running.addLast(entry)
-        nested.count++
+        val reader = running
+        running = entry
         val grew =
             try {
                 entry.update()
             } finally {
-                nested.count--
-                running.removeLast()
+                running = reader
             }
         if (grew) {
             growths++
@@ -144,56 +138,3 @@ public open class DependencyTables<K : Any>(
         }
     }
 }
-
-// Runs [action] on a new daemon thread named [name] while this thread waits for it, so the two never run at once. An
-// interruption of either thread reaches the other, and a failure of [action], a StackOverflowError or an
-// OutOfMemoryError included, is thrown here as it was thrown.
-@Suppress("TooGenericExceptionCaught") // every failure of the new stack is thrown again in this thread
-private fun onNewStack(
-    name: String,
-    action: () -> Unit,
-) {
-    val reader = Thread.currentThread()
-    val interruptedHere = reader.isInterrupted
-    var failure: Throwable? = null
-    var interruptedThere = false
-    val stack =
-        Thread({
-            if (interruptedHere) Thread.currentThread().interrupt()
-            try {
-                action()
-            } catch (thrown: Throwable) {
-                failure = thrown
-            }
-            interruptedThere = Thread.currentThread().isInterrupted
-        }, name)
-    stack.isDaemon = true
-    stack.start()
-    val interrupted = joinForwardingInterruption(stack)
-    if (interrupted || interruptedThere) reader.interrupt()
-    failure?.let { throw it }
-}
-
-// Waits for [stack] to end, passing each interruption of this thread on to it; true when this thread was interrupted.
-private fun joinForwardingInterruption(stack: Thread): Boolean {
-    var interrupted = false
-    var ended = false
-    while (!ended) {
-        try {
-            stack.join()
-            ended = true
-        } catch (_: InterruptedException) {
-            interrupted = true
-            stack.interrupt()
-        }
-    }
-    return interrupted
-}
-
-// The evaluations of every DependencyTables that run nested on one thread's call stack; a new call stack starts at
-// zero. Tables that an evaluation starts on the same thread add their evaluations to the same count.
-private class NestedEvaluations {
-    var count = 0
-}
-
-private val nestedEvaluations: ThreadLocal<NestedEvaluations> = ThreadLocal.withInitial(::NestedEvaluations)
