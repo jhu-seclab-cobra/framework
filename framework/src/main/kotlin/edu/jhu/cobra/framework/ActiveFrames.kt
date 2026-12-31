@@ -8,13 +8,14 @@ import java.util.TreeMap
  * The stack of open evaluations of a depth-first search, registered under their indices. A frame read by another
  * frame lowers the reader's lowlink and records the reader; the frames at or above the index of a root form its
  * group, which [closeGroup] closes by re-evaluating a frame, parking the group or publishing it. The caller numbers
- * the frames with [nextIndex] and serializes access.
+ * the frames with [nextIndex], calls [complete] when an evaluation ends and serializes access.
  *
  * @param F The caller's frame type.
  * @param K The type of an output key of a frame.
  */
 public open class ActiveFrames<F : ActiveFrame<F, K>, K : Any> {
     private val indices = TreeMap<Int, F>()
+    private var completed = 0
 
     /** The index of the next frame the caller opens; the stack never changes it. */
     public var nextIndex: Int = 0
@@ -72,6 +73,14 @@ public open class ActiveFrames<F : ActiveFrame<F, K>, K : Any> {
     }
 
     /**
+     * Gives [frame] the next [ActiveFrame.completion] position when it has none; a later call leaves the position. The
+     * caller calls it when an evaluation of the frame ends, so that a frame comes after the frames it read.
+     */
+    public fun complete(frame: F) {
+        if (frame.completion == Int.MAX_VALUE) frame.completion = completed++
+    }
+
+    /**
      * True when a reader of [frame], whole or of one output, has an index below [index] and is registered. A reader
      * that left the stack, or whose index now holds another frame, does not count.
      */
@@ -98,9 +107,12 @@ public open class ActiveFrames<F : ActiveFrame<F, K>, K : Any> {
 
     /**
      * Closes the group of [root] on one read of it, and returns the result of the one callback it chooses. When some
-     * member satisfies [hasChange] it returns `reevaluate` of the first such member; otherwise, when some member
-     * satisfies [isWaiting], `park` of the group; otherwise `publish` of the group. The group is in increasing index
-     * order.
+     * member satisfies [hasChange] it returns `reevaluate` of one such member; otherwise, when some member satisfies
+     * [isWaiting], `park` of the group; otherwise `publish` of the group. The group is in increasing index order.
+     *
+     * The closes of [root] re-evaluate the changed members in passes in increasing [ActiveFrame.completion] order: the
+     * chosen member has the smallest position after that of the member the last close of [root] chose, or the smallest
+     * position of all when none comes after it. A close that finds no change ends the pass.
      */
     public inline fun <R> closeGroup(
         root: F,
@@ -111,11 +123,24 @@ public open class ActiveFrames<F : ActiveFrame<F, K>, K : Any> {
         publish: (List<F>) -> R,
     ): R {
         val group = group(root)
-        val changed = group.firstOrNull(hasChange)
+        val next = nextInPass(root, group.filter(hasChange))
         return when {
-            changed != null -> reevaluate(changed)
+            next != null -> reevaluate(next)
             group.any(isWaiting) -> park(group)
             else -> publish(group)
         }
+    }
+
+    /** The member of [changed] the pass of [root] takes next, recorded as its last choice; null when it is empty. */
+    @PublishedApi
+    internal fun nextInPass(
+        root: F,
+        changed: List<F>,
+    ): F? {
+        val next =
+            changed.filter { it.completion > root.chosen }.minByOrNull { it.completion }
+                ?: changed.minByOrNull { it.completion }
+        root.chosen = next?.completion ?: -1
+        return next
     }
 }
